@@ -1,0 +1,22 @@
+.boot-active{overflow:hidden!important}
+#boot-screen{
+  position:fixed;inset:0;z-index:200000;display:grid;place-items:center;
+  background:radial-gradient(ellipse at 50% 35%,#40375e 0%,#25233d 55%,#17182a 100%);
+  color:#f1eaf8;font-family:Arial,sans-serif;
+}
+#boot-screen[hidden]{display:none}
+#boot-screen:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,transparent 0 3px,#15132322 3px 4px);
+}
+.boot-panel{position:relative;z-index:1;width:min(460px,calc(100vw - 32px));padding:18px;background:#2d2c49;border:5px ridge #aaa5c1;box-shadow:5px 6px #17162a}
+.boot-brand{display:flex;align-items:center;gap:14px}
+.boot-monitor{width:65px;height:60px;flex:none;image-rendering:pixelated}
+.boot-brand h2{margin:0;font:800 clamp(22px,5vw,34px)/1.2 "Retro Desktop Pixel",monospace;color:#e6d9f5}
+.boot-brand p{margin:5px 0 0;color:#c8b9db;font-size:13px}
+.boot-log{margin:17px 0 10px;padding:9px;border:3px inset #77718d;background:#202038;color:#d4c3e5;font:12px/1.6 monospace;min-height:82px}
+.boot-progress{height:18px;border:3px inset #a8a1bc;background:#222139;padding:2px}
+.boot-progress i{display:block;height:100%;width:0;background:repeating-linear-gradient(to right,#b58cc9 0 9px,#71588f 9px 12px)}
+.boot-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:13px;color:#d1c7df}
+.boot-footer button{background:#bdbaca;color:#28243e;border:3px outset #ddd8e8;padding:5px 10px;font:14px Arial,sans-serif}
+@media(prefers-reduced-motion:reduce){#boot-screen:after{display:none}}

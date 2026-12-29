@@ -1,0 +1,20 @@
+@font-face{
+  font-family:"Retro Desktop Pixel";
+  src:url("retro-heading.ttf") format("truetype");
+  font-weight:800;font-style:normal;font-display:swap;
+}
+#desktop h1,#desktop h1.app-heading{
+  left:13.2%;top:5.4%;width:auto;height:auto;aspect-ratio:auto;
+  background:none;font-family:"Retro Desktop Pixel",monospace;
+  font-size:clamp(42px,6.2vw,96px);font-weight:800;line-height:1.1;
+  letter-spacing:0;color:#302442;text-shadow:3px 3px #b783b2;
+}
+.window .title>span{
+  font-family:"Retro Desktop Pixel",Arial,sans-serif;
+  font-size:clamp(16px,1.65vw,24px);font-weight:800;line-height:1.15;
+  letter-spacing:0;
+}
+@media(max-width:760px){
+  #desktop h1,#desktop h1.app-heading{left:5%;top:2%;font-size:clamp(30px,8vw,46px)}
+  .window .title>span{font-size:16px}
+}

@@ -1,0 +1,52 @@
+.window[data-name="Projects"] .content{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.window[data-name="Projects"]{height:72%}
+.window[data-name="Projects"].maximized{height:95%}
+.explorer{display:flex;flex-direction:column;flex:1;min-height:0;background:#292943;font:15px Arial,sans-serif}
+.explorer-toolbar,.explorer-address,.explorer-status{display:flex;align-items:center;gap:5px;background:#bdbaca;color:#25243c;padding:5px 7px;border-bottom:2px ridge #ded9e5}
+.explorer-toolbar button,.explorer-address button,.explorer-back{font:inherit;background:#bdbaca;color:#29263e;border:3px outset #d3cfdf;padding:4px 8px;border-radius:0}
+.explorer-toolbar button:disabled{color:#777487;cursor:default}
+.explorer-address label{font-weight:bold}
+.explorer-address input{min-width:0;flex:1;border:3px inset #d0ccdd;background:#eeebf4;color:#25233a;padding:4px 6px;font:14px monospace}
+.explorer-main{display:flex;flex:1;min-height:0}
+.explorer-nav{width:25%;min-width:110px;overflow:auto;background:#373650;border-right:3px ridge #aaa5be;padding:9px 6px;color:#e9e4f2}
+.explorer-nav>b{display:block;color:#c4bdd9;font-size:12px;letter-spacing:.04em;margin:5px 3px 8px}
+.explorer-nav button{display:flex;align-items:center;gap:5px;width:100%;text-align:left;color:inherit;background:transparent;border:1px solid transparent;padding:4px;font:inherit;font-size:13px}
+.explorer-nav button:hover,.explorer-nav button.selected{background:#505079;border-color:#79769a}
+.explorer-nav .folder-art{width:23px;height:20px;flex:none}
+.folder-tree{margin:3px 0 15px 10px;border-left:1px dotted #88829e;padding-left:5px}
+.folder-tree button{font-size:12px;line-height:1.3}
+.explorer-body{flex:1;overflow:auto;min-width:0;background:linear-gradient(115deg,#2b2c49,#25253e);padding:14px;color:#f0eaf8}
+.folder-heading{font-weight:bold;color:#cfc8e4;border-bottom:1px solid #585575;padding-bottom:7px;margin-bottom:12px}
+.folder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.folder-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 5px;color:#f3eefa;background:#3c3b5a;border:3px outset #65617e;text-align:center;font:15px Arial,sans-serif;min-height:108px}
+.folder-item:hover,.folder-item:focus-visible{background:#4a4871}
+.folder-art{width:48px;height:40px;image-rendering:pixelated}
+.folder-item small{display:block;color:#c9c3df;font-size:12px;margin-top:4px}
+.explorer-status{border:2px inset #d4d0df;padding:4px 7px;font-size:12px;justify-content:space-between}
+.case-study{max-width:850px;margin:auto;font:16px/1.5 Arial,sans-serif}
+.case-study h2{font-size:clamp(20px,2.2vw,32px);margin:10px 0 0;line-height:1.2}
+.case-study h3{font-size:18px;color:#d7a7dd;margin:16px 0 4px}
+.case-study p{margin:4px 0 8px}
+.case-study ul{padding-left:21px;margin:4px 0}
+.case-subtitle,.art-caption{color:#bcb6d3}
+.case-tags{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 14px}
+.case-tags span{background:#48456a;border:2px outset #6d678e;padding:3px 7px;font-size:13px}
+.repo-link{display:inline-block;text-decoration:none;font-size:14px}
+.contact-links{display:flex;flex-wrap:wrap;gap:8px}
+.contact-links a{font-size:15px;text-decoration:none}
+.case-art{border:4px ridge #aaa6c0;background:#35334f;margin:12px 0 2px;min-height:125px;padding:0 12px 9px;overflow:hidden}
+.mini-title{background:linear-gradient(90deg,#85418a,#36768a);padding:4px 8px;margin:0 -12px 8px;font-size:13px;font-weight:bold}
+.mini-chart{height:80px;display:flex;align-items:flex-end;gap:8%;padding:0 12% 5px;border-bottom:2px solid #8886a8;background:repeating-linear-gradient(to top,transparent 0 19px,#484664 20px 21px)}
+.mini-chart i{flex:1;background:linear-gradient(#bd82c5,#685c9c);border:2px outset #8e79ae}
+.mini-voice,.mini-chat{display:grid;gap:4px;font:13px monospace}
+.mini-voice span{color:#e0a5d8;font-size:24px}
+.mini-voice div,.mini-chat div{background:#4b496b;border:2px outset #696482;padding:5px 9px}
+.art-caption{font-size:11px}
+@media(max-width:760px){
+  .window[data-name="Projects"]{height:60%}
+  .explorer-nav{min-width:75px;width:24%;padding:4px 2px}
+  .explorer-nav button,.folder-tree button{font-size:11px}
+  .explorer-toolbar button,.explorer-address button{padding:3px 4px;font-size:12px}
+  .explorer-body{padding:8px}
+  .folder-grid{grid-template-columns:1fr}
+}

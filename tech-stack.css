@@ -1,0 +1,99 @@
+.window[data-name="Tech Stack"] .content{padding:10px 12px}
+.tech-compact{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.tech-compact button{
+  display:grid;place-items:center;min-width:0;min-height:40px;padding:4px;
+  background:#45446b;border:3px outset #69678e;border-radius:0;
+}
+.tech-icon{width:32px;height:32px;display:block;flex:none}
+.tech-compact button:hover,.tech-row:hover,.inspect-project:hover{background:#5b5683}
+.tech-full{display:none}
+.window[data-name="Tech Stack"].maximized .tech-compact{display:none}
+.window[data-name="Tech Stack"].maximized .tech-full{
+  display:grid;grid-template-columns:minmax(200px,42%) minmax(0,1fr);gap:16px;
+  font:16px/1.45 Arial,sans-serif;align-items:start;
+}
+.tech-list{display:grid;gap:6px}
+.tech-list h3,.tech-inspector h3{margin:0 0 6px;font-size:18px;color:#f2eafa}
+.tech-row{
+  display:flex;align-items:center;gap:9px;text-align:left;padding:5px 9px;
+  background:#45446b;border:3px outset #69678e;color:#f0eaf8;min-height:44px;
+}
+.tech-row .tech-icon{width:27px;height:27px}
+.tech-row small{margin-left:auto;color:#d2cbe4;font-size:12px;white-space:nowrap}
+.tech-meter{
+  margin-left:auto;width:clamp(28px,5vw,76px);height:10px;flex:none;
+  background:repeating-linear-gradient(to right,transparent 0 6px,#45446b 6px 8px),
+    linear-gradient(to right,#bba3db var(--coverage),#6a6688 var(--coverage));
+  border:1px solid #8e85a8;
+}
+.tech-row small{margin-left:0}
+.tech-row.selected{background:#bcb5d3;color:#29253e;border-style:inset}
+.tech-row.selected small{color:#48415c}
+.tech-inspector{
+  border:3px groove #817a9d;background:#2d2d4a;padding:12px;min-height:250px;
+}
+.inspect-name{display:flex;align-items:center;gap:8px;font-size:20px}
+.inspect-name .tech-icon{width:38px;height:38px}
+.tech-inspector h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#c8bddc;margin:16px 0 4px}
+.tech-inspector p{margin:0 0 8px}
+.inspect-project{
+  display:flex;align-items:center;gap:7px;text-align:left;width:100%;padding:5px 7px;
+  border:2px outset #69678e;background:#45446b;color:#f0eaf8;margin:4px 0;
+}
+.inspect-project small{display:block;font-size:12px;color:#c9c2dc}
+.tech-inspector .section-actions a{text-decoration:none}
+@media(max-width:760px){
+  .tech-compact{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .window[data-name="Tech Stack"].maximized .tech-full{grid-template-columns:1fr;gap:10px}
+}
+/* Compact desktop tile view */
+.window[data-name="Tech Stack"] .tech-caption{
+  margin:0 0 8px;font-size:clamp(14px,1.35vw,20px);line-height:1.25;
+}
+.tech-compact{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tech-compact button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;min-height:clamp(49px,5.2vw,76px);padding:4px 2px;
+  background:linear-gradient(135deg,#504c78,#403e67);
+  border:3px outset #77729b;color:#f3edf9;
+  font:clamp(11px,1.05vw,16px)/1.15 Arial,sans-serif;
+}
+.tech-compact .tech-icon{width:clamp(22px,2.6vw,38px);height:clamp(22px,2.6vw,38px)}
+.window[data-name="Tech Stack"]:not(.maximized) .content{cursor:pointer}
+.window[data-name="Tech Stack"].maximized .tech-caption{display:none}
+.window[data-name="Tech Stack"].maximized{
+  left:10%!important;top:2%!important;width:88%!important;height:95%!important;
+}
+.window[data-name="Tech Stack"].maximized .content{padding:14px;overflow:hidden}
+.window[data-name="Tech Stack"].maximized .tech-stack{height:100%;min-height:0}
+.window[data-name="Tech Stack"].maximized .tech-full{
+  height:100%;grid-template-columns:minmax(220px,46%) minmax(0,1fr);
+  gap:16px;align-items:stretch;
+}
+.tech-list,.tech-inspector{
+  border:2px solid #777397;background:#30304f;padding:10px;
+  min-height:0;overflow:auto;
+}
+.tech-list{display:flex;flex-direction:column;gap:6px}
+.tech-list h3,.tech-inspector h3{font-size:17px;font-weight:600;margin:0 0 5px}
+.tech-row{min-height:42px;flex:none;padding:5px 7px;border:3px outset #736e98}
+.tech-row .tech-icon{width:26px;height:26px}
+.tech-row b{font-size:15px}
+.tech-row small{font-size:11px}
+.tech-meter{width:clamp(30px,5vw,85px)}
+.tech-inspector{padding:12px}
+.tech-inspector h3{border-bottom:1px solid #6d678c;padding-bottom:7px}
+.inspect-name{margin:8px 0}
+.tech-inspector h4{font-size:12px;letter-spacing:.04em;margin:14px 0 5px}
+.tech-inspector p{font-size:15px;line-height:1.5}
+.inspect-project{border:0;background:transparent;margin:2px 0;padding:5px;color:#f0eaf8}
+.inspect-project b{font-size:14px}
+.inspect-project small{font-size:12px}
+.tech-inspector .section-actions .bevel{font-size:13px;padding:5px 8px}
+@media(max-width:760px){
+  .window[data-name="Tech Stack"].maximized .tech-full{grid-template-columns:1fr;height:auto}
+  .window[data-name="Tech Stack"].maximized .content{overflow:visible}
+  .tech-list,.tech-inspector{overflow:visible}
+  .tech-compact .tech-icon{width:30px;height:30px}
+  .tech-compact button{min-height:58px;font-size:13px}
+}

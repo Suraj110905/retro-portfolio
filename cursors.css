@@ -1,0 +1,10 @@
+@media (pointer:fine){
+  html,body,#desktop{cursor:url("cursor-arrow.svg") 2 1,default}
+  button,a[href],.cover-button,.folder-item,#clock,input[type="range"],input[type="checkbox"]{
+    cursor:url("cursor-hand.svg") 12 3,pointer;
+  }
+  .title,.title:active{cursor:url("cursor-move.svg") 16 16,move}
+  .title button{cursor:url("cursor-hand.svg") 12 3,pointer}
+  input:not([type="range"]):not([type="checkbox"]),textarea{cursor:text}
+  button:disabled{cursor:not-allowed}
+}

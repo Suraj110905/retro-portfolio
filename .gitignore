@@ -1,0 +1,17 @@
+# Windows and macOS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+
+# Dependencies and local tools
+node_modules/
+.vercel/

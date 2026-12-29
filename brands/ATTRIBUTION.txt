@@ -1,0 +1,5 @@
+Technology logo assets are from Devicon, distributed under the MIT license.
+https://github.com/devicons/devicon
+See DEVICON-LICENSE.txt for the license.
+Brand names and marks belong to their respective owners.
+The SQL database symbol is a generic illustration.

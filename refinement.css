@@ -1,0 +1,123 @@
+/* Desktop proportions follow the reference frame. */
+@media(min-width:761px){
+  #desktop{height:calc(100dvh - 38px)}
+  #taskbar{height:38px}
+  h1{left:13.2%;top:5.4%;font-size:clamp(42px,6.2vw,96px);letter-spacing:-.09em}
+  #icons{left:1%;top:3%;width:7.7%;gap:clamp(8px,1.5vh,18px)}
+  .icon{font-size:clamp(11px,1.15vw,17px);gap:2px;padding:0}
+  .icon .pixel-icon{width:clamp(32px,4.2vw,62px);height:clamp(32px,4.2vw,62px);filter:drop-shadow(2px 2px #28213a)}
+  .window[data-name="Introduction"] .content{min-height:clamp(230px,25vw,360px)}
+  .window[data-name="Tech Stack"] .content{min-height:clamp(170px,18vw,260px)}
+}
+.window{border:5px ridge #b9b6ce;background:linear-gradient(115deg,#30304e,#25253e);box-shadow:3px 4px 0 #29223f}
+.title{padding:4px 7px 4px 10px;background:linear-gradient(100deg,#8c438d,#397b91);border-bottom:3px ridge #aaa7bd;font-size:clamp(16px,1.65vw,25px)}
+.content{padding:clamp(13px,1.65vw,26px);font-size:clamp(15px,1.7vw,25px);line-height:1.65}
+.avatar{width:34%;margin:0 0 12px 16px;border:4px ridge #a46ca7}
+.chips{gap:8px}
+.chip{padding:6px 10px;font-size:.79em}
+.skill-mark{display:inline-block;min-width:1.15em;text-align:center;font-weight:bold;font-size:1.2em;vertical-align:middle}
+.project{position:relative;padding:9px 10px;margin-bottom:9px;min-height:clamp(56px,5.3vw,82px)}
+.project b{font-size:.88em}
+.project small{font-size:.69em;max-width:78%}
+.project .project-side{position:absolute;right:8px;top:8px;text-align:right;font-size:.64em;line-height:1.5}
+.project .view{display:block;background:#b9b5ca;color:#27243c;border:2px outset #ded9e9;padding:1px 5px;text-align:center}
+.pixel-icon{display:block;image-rendering:pixelated}
+@media(min-width:761px){#taskbar #settings{margin-left:auto}}
+#wallpaper{inset:0 0 38px;background-image:url("city-desktop.png");background-size:100% 100%;background-position:center;image-rendering:pixelated}
+.reference-icon{display:block;width:clamp(34px,4.6vw,66px);height:clamp(31px,4.1vw,59px);object-fit:fill}
+.icon span:last-child{font-size:clamp(11px,1.2vw,17px);font-weight:600;background:#302b49;padding:2px 4px}
+.window{border:5px ridge #c5c2d5;box-shadow:2px 3px 0 #29243e;background:linear-gradient(105deg,#30304f,#25253e)}
+.title{min-height:36px;border:2px solid #b7b3cb;border-bottom:3px solid #1e253e;padding:3px 6px 3px 9px}
+.title{cursor:grab;touch-action:none}
+.title:active{cursor:grabbing}
+.controls button{border:3px outset #c2bfd2;background:#aaa8bd;border-radius:0;box-shadow:1px 1px #26233c}
+.bevel,#taskbar button{border:3px outset #d1cedc;border-radius:0;background:#bdbaca}
+.chip,.project{border:3px outset #68678d;background:#45446b;border-radius:0}
+#taskbar{background:#bcb9c8;border-top:4px ridge #e0dde5}
+#taskbar button{font-size:14px}
+@media(min-width:761px){
+  h1{left:13%;top:6.3%;width:16.85%;aspect-ratio:226/74;background:url("heading-transparent.png") center/100% 100% no-repeat;font-size:0;text-shadow:none}
+  #icons{top:4%;gap:clamp(7px,1.1vh,14px)}
+  .window[data-name="Introduction"] .content{min-height:clamp(220px,24.6vw,355px)}
+  .window[data-name="Tech Stack"] .content{min-height:clamp(160px,17.3vw,250px)}
+}
+@media(max-width:760px){
+  .reference-icon{width:30px;height:28px}
+  .icon span:last-child{font-size:10px}
+}
+/* Pixel shortcuts, with a maximum of seven per column or row. */
+@media(min-width:761px){
+  #icons{width:12.8%;grid-template-columns:70% 30%;grid-template-rows:repeat(7,minmax(0,1fr)) auto}
+  #icons .icon:nth-child(-n+7){grid-column:1}
+  #icons .icon:nth-child(8){grid-column:2;grid-row:1}
+  #icons .hits{grid-column:1;grid-row:8}
+  #icons .icon:nth-child(8) span:last-child{font-size:clamp(10px,.95vw,15px)}
+}
+#icons .reference-icon{image-rendering:pixelated;object-fit:contain}
+#icons .icon span:last-child{
+  color:#f1edf8;background:#302b49;border:1px solid #50466d;
+  box-shadow:1px 1px #27233b;font-weight:500;letter-spacing:0;
+}
+@media(max-width:760px){
+  #icons{grid-template-columns:repeat(7,minmax(0,1fr));row-gap:3px}
+  .window,.window.maximized{max-height:60%}
+}
+@media(min-width:761px){
+  #icons{
+    width:9.7%;grid-template-columns:1fr;
+    grid-template-rows:repeat(7,minmax(0,1fr)) auto;
+  }
+}
+.start-mark{display:inline-block;width:16px;height:15px;vertical-align:middle;background:linear-gradient(to right,transparent 46%,#aaa 46%,#aaa 54%,transparent 54%),linear-gradient(to bottom,transparent 45%,#aaa 45%,#aaa 55%,transparent 55%),conic-gradient(#5e91c2 0 25%,#d7b34f 25% 50%,#69945a 50% 75%,#b95959 75%);border:1px solid #343348;transform:skew(-8deg)}
+#start-menu{position:fixed;bottom:38px;left:3px;z-index:100000;background:#bdbaca;border:4px outset #ddd9e6;padding:5px;min-width:170px;color:#27243c}
+#start-menu[hidden]{display:none}
+#start-menu button{display:block;width:100%;text-align:left;background:transparent;border:0;padding:7px 12px}
+#start-menu button:hover{background:#35355f;color:white}
+#tasks button{display:flex;align-items:center;gap:6px;min-width:120px;justify-content:flex-start;height:29px;padding:2px 9px;color:#25233d}
+.task-icon{width:20px;height:20px;object-fit:contain;flex:none;image-rendering:pixelated}
+#tasks button.task-minimized{border-style:inset}
+.system-tray{margin-left:auto;display:flex;align-items:center;gap:3px;border:2px inset #d5d2dd;padding:1px 3px;height:30px;background:#b7b4c4;flex:none}
+#taskbar .tray-button{display:grid;place-items:center;padding:2px;width:25px;height:23px;border:1px solid transparent;background:transparent;box-shadow:none}
+#taskbar .tray-button:hover{border:2px outset #d0cddd}
+.tray-button svg{width:19px;height:19px;shape-rendering:crispEdges}
+#clock{border:0;padding:3px 5px;font:14px Arial,sans-serif;cursor:pointer}
+.tray-popup{position:fixed;right:5px;bottom:42px;z-index:100001;background:#bdbaca;color:#29263d;border:4px outset #ddd9e6;box-shadow:2px 2px #28243b;padding:10px;display:grid;gap:8px;font:14px Arial,sans-serif}
+.tray-popup[hidden]{display:none}
+#volume-panel{min-width:175px}
+#volume-range{accent-color:#454675;width:155px}
+.mute-label{display:flex;align-items:center;gap:4px}
+#sound-preview{font-size:13px;padding:4px 8px}
+@media(max-width:760px){.system-tray{gap:0;padding:1px}#clock{font-size:11px;padding:2px}#taskbar .tray-button{width:22px}}
+/* Keep desktop shortcuts on one evenly spaced grid. */
+@media(min-width:761px){
+  #icons{
+    left:0;top:3.5%;bottom:3%;width:9.7%;
+    display:grid;grid-template-rows:repeat(8,minmax(0,1fr)) auto;
+    grid-template-columns:1fr;gap:0;align-items:center;justify-items:center;
+  }
+  #icons .icon{
+    width:100%;height:100%;min-height:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:3px;padding:2px 0;
+  }
+  #icons .reference-icon{
+    width:clamp(30px,4.1vw,58px);height:clamp(25px,5.9vh,48px);
+    object-fit:contain;flex:0 1 auto;min-height:0;
+  }
+  #icons .icon span:last-child{
+    display:block;line-height:1.15;max-width:100%;
+    font-size:clamp(11px,1.15vw,17px);padding:2px 4px;
+  }
+  #icons .hits{align-self:center;justify-self:center;margin-top:5px}
+  #icons .icon:hover span:last-child,#icons .icon:focus-visible span:last-child{
+    background:#383b76;outline:1px dotted #d8d2e9;
+  }
+}
+.resume-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.resume-actions a{font-size:15px;text-decoration:none;display:inline-block}
+.resume-viewer{width:100%;height:55vh;min-height:220px;background:#77758a;border:3px inset #aaa7bc}
+@media(max-width:760px){
+  #icons{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:start}
+  #icons .icon{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+  #icons .reference-icon{width:30px;height:28px;object-fit:contain}
+  #icons .icon span:last-child{padding:2px 1px;font-size:clamp(8px,2.2vw,11px)}
+}
