@@ -806,7 +806,16 @@
 .boot-footer button{background:#bdbaca;color:#28243e;border:3px outset #ddd8e8;padding:5px 10px;font:14px Arial,sans-serif}
 @media(prefers-reduced-motion:reduce){#boot-screen:after{display:none}}
 
-</style><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png" sizes="128x128"></head><body><div id="wallpaper" aria-hidden="true"></div><div id="stars" aria-hidden="true"></div><main id="desktop"><nav id="icons" aria-label="Desktop applications"></nav><h1>Home</h1><div id="windows"></div></main><footer id="taskbar"><button id="start">▣ Home</button><div id="tasks"></div><button id="settings">⚙ Settings</button><time id="clock"></time></footer><script>
+</style><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png" sizes="128x128"><style>
+@media(min-width:761px){
+  #desktop.app-view .window:not([hidden]){visibility:visible!important;pointer-events:auto}
+  #desktop .window{max-height:calc(100% - 10px)}
+  #desktop .window .content{min-height:0;overflow:auto}
+  #desktop .window[data-name="Projects"] .content{overflow:hidden}
+  #desktop .window[data-name="Tech Stack"].maximized .content{overflow:hidden}
+}
+</style>
+</head><body><div id="wallpaper" aria-hidden="true"></div><div id="stars" aria-hidden="true"></div><main id="desktop"><nav id="icons" aria-label="Desktop applications"></nav><h1>Home</h1><div id="windows"></div></main><footer id="taskbar"><button id="start">▣ Home</button><div id="tasks"></div><button id="settings">⚙ Settings</button><time id="clock"></time></footer><script>
 // icons.js
 function pixelIcon(name){
   if(name==='Resume')return '<img class="reference-icon" src="pdf-icon.svg" alt="" aria-hidden="true">';
@@ -1202,6 +1211,16 @@ function focus(name,navigate=false){
   w.hidden=false; w.style.zIndex=++z; active=name;
   windows.forEach(el=>el.classList.remove('mobile-active'));
   w.classList.add('mobile-active'); desktopView(name);renderTasks();
+  if(navigate && innerWidth>760)requestAnimationFrame(()=>{
+    if(!w.isConnected || w.hidden)return;
+    const desk=$('#desktop').getBoundingClientRect(),r=w.getBoundingClientRect();
+    if(r.width && r.height){
+      if(r.right>desk.right || r.left<desk.left)
+        w.style.left=Math.max(0,Math.min(r.left-desk.left,desk.width-r.width))+'px';
+      if(r.bottom>desk.bottom || r.top<desk.top)
+        w.style.top=Math.max(0,Math.min(r.top-desk.top,desk.height-r.height))+'px';
+    }
+  });
   if(navigate&&innerWidth<=760)requestAnimationFrame(()=>window.scrollTo(0,0));
 }
 function open(name){

@@ -65,6 +65,16 @@ function focus(name,navigate=false){
   w.hidden=false; w.style.zIndex=++z; active=name;
   windows.forEach(el=>el.classList.remove('mobile-active'));
   w.classList.add('mobile-active'); desktopView(name);renderTasks();
+  if(navigate && innerWidth>760)requestAnimationFrame(()=>{
+    if(!w.isConnected || w.hidden)return;
+    const desk=$('#desktop').getBoundingClientRect(),r=w.getBoundingClientRect();
+    if(r.width && r.height){
+      if(r.right>desk.right || r.left<desk.left)
+        w.style.left=Math.max(0,Math.min(r.left-desk.left,desk.width-r.width))+'px';
+      if(r.bottom>desk.bottom || r.top<desk.top)
+        w.style.top=Math.max(0,Math.min(r.top-desk.top,desk.height-r.height))+'px';
+    }
+  });
   if(navigate&&innerWidth<=760)requestAnimationFrame(()=>window.scrollTo(0,0));
 }
 function open(name){
