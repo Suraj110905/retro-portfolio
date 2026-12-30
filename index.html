@@ -1,5 +1,1506 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Retro Portfolio Desktop</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="stars.css"><link rel="stylesheet" href="refinement.css"><link rel="stylesheet" href="explorer.css"><link rel="stylesheet" href="sections.css"><link rel="stylesheet" href="typography.css"><link rel="stylesheet" href="cursors.css"><link rel="stylesheet" href="assistant.css"><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="tech-stack.css"><link rel="stylesheet" href="brands.css"><link rel="stylesheet" href="boot.css"><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png" sizes="128x128"></head><body><div id="wallpaper" aria-hidden="true"></div><div id="stars" aria-hidden="true"></div><main id="desktop"><nav id="icons" aria-label="Desktop applications"></nav><h1>Home</h1><div id="windows">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Retro Portfolio Desktop</title><style>
+/* style.css */
+*{box-sizing:border-box}body{margin:0;background:#262744;color:#f3edf9;font-family:Arial,sans-serif;overflow:hidden}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:3px solid #ffe492;outline-offset:2px}#wallpaper{position:fixed;inset:0;background:#7763a0 center/cover no-repeat;z-index:-1}#desktop{position:relative;height:calc(100dvh - 42px);overflow:hidden}h1{position:absolute;left:13%;top:2%;margin:0;font:900 clamp(38px,6vw,92px)/1 monospace;letter-spacing:-.09em;color:#302442;text-shadow:4px 4px #b783b2;pointer-events:none}#icons{position:absolute;left:1%;top:3%;width:8%;display:flex;align-items:center;flex-direction:column;gap:clamp(9px,2vh,24px);z-index:3}.icon{background:none;border:0;display:grid;justify-items:center;gap:3px;padding:2px;font-size:clamp(11px,1.1vw,16px)}.icon span:first-child{font-size:clamp(26px,3.5vw,48px);filter:drop-shadow(2px 3px #24223b)}.icon span:last-child{background:#302b49;padding:2px 5px}.window{position:absolute;background:#2c2b47;border:4px ridge #a5a3bf;box-shadow:3px 4px 0 #26213f;display:flex;flex-direction:column;min-width:210px;max-height:96%;overflow:hidden}.title{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(100deg,#873e89,#356f86);padding:5px 7px 5px 12px;font-weight:bold;font-size:clamp(15px,1.6vw,23px);cursor:move;touch-action:none;user-select:none}.controls{display:flex;gap:3px}.bevel,.controls button,#taskbar button{border:2px outset #c9c6d8;background:#b5b2c8;color:#25233d;box-shadow:1px 1px #4c4768}.controls button{width:26px;height:26px;line-height:18px;padding:0;font-weight:bold}.content{padding:clamp(12px,1.8vw,26px);overflow:auto;font-size:clamp(15px,1.65vw,23px);line-height:1.6}.content p{margin:0 0 1em}.bevel{padding:8px 12px}.avatar{float:right;width:33%;margin:0 0 12px 15px;border:4px ridge #9d68a4;background:#51416f}.chips{display:flex;flex-wrap:wrap;gap:9px}.chip,.project{background:#48476b;border:3px outset #69678e;color:#fff;padding:7px 10px}.chip{font-size:.78em}.project{display:block;text-align:left;width:100%;margin-bottom:9px;line-height:1.3}.project small{display:block;font-size:.72em;margin-top:4px;color:#ded9ee}.project b{font-size:.9em}#taskbar{height:42px;background:#b6b3c8;border-top:3px ridge #ddd9e8;display:flex;align-items:center;gap:6px;padding:3px 6px;color:#25233d}#taskbar button{padding:4px 10px;white-space:nowrap}#tasks{display:flex;gap:5px;overflow:auto;flex:1}#clock{font-size:14px;border:2px inset #d6d3e0;padding:4px;white-space:nowrap}.window[hidden]{display:none}.detail-link{margin:5px}.muted{font-size:.8em;color:#c5c0de}.window.maximized{left:10%!important;top:2%!important;width:88%!important;height:95%!important}.window.maximized .content{flex:1}@media(max-width:760px){body{overflow:auto}#desktop{height:calc(100dvh - 42px)}h1{left:5%;top:2%}#icons{top:12%;left:3%;width:94%;flex-direction:row;justify-content:space-around;gap:2px}.icon span:first-child{font-size:27px}.icon{font-size:10px}.window,.window.maximized{width:92%!important;max-height:72%;height:auto!important}.window:not(.mobile-active){display:none}.content{font-size:17px}.title{cursor:default}#taskbar{gap:3px}#taskbar button{padding:4px;font-size:12px}#clock{font-size:11px}}
+#wallpaper{background-image:url("city.svg")}html[data-theme="blue"] #wallpaper{filter:hue-rotate(35deg)}html[data-theme="green"] #wallpaper{filter:hue-rotate(95deg)}
+
+
+</style><style>
+/* stars.css */
+#stars{position:fixed;inset:0 0 42px;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:var(--size);height:var(--size);background:#ffe2fa;opacity:.25;animation:twinkle var(--duration) ease-in-out var(--delay) infinite alternate}
+.star.sparkle{background:transparent}
+.star.sparkle::before,.star.sparkle::after{content:"";position:absolute;background:#ffe2fa;left:50%;top:50%;transform:translate(-50%,-50%)}
+.star.sparkle::before{width:100%;height:25%}
+.star.sparkle::after{width:25%;height:100%}
+@keyframes twinkle{0%{opacity:.12}55%{opacity:.35}100%{opacity:.95}}
+.hits{font-size:13px;background:#b9b5ca;color:#292741;border:3px ridge #ddd8e7;padding:4px;white-space:nowrap}
+@media(max-width:760px){.hits{display:none}}
+@media(prefers-reduced-motion:reduce){.star{animation:none;opacity:.4}}
+
+</style><style>
+/* refinement.css */
+/* Desktop proportions follow the reference frame. */
+@media(min-width:761px){
+  #desktop{height:calc(100dvh - 38px)}
+  #taskbar{height:38px}
+  h1{left:13.2%;top:5.4%;font-size:clamp(42px,6.2vw,96px);letter-spacing:-.09em}
+  #icons{left:1%;top:3%;width:7.7%;gap:clamp(8px,1.5vh,18px)}
+  .icon{font-size:clamp(11px,1.15vw,17px);gap:2px;padding:0}
+  .icon .pixel-icon{width:clamp(32px,4.2vw,62px);height:clamp(32px,4.2vw,62px);filter:drop-shadow(2px 2px #28213a)}
+  .window[data-name="Introduction"] .content{min-height:clamp(230px,25vw,360px)}
+  .window[data-name="Tech Stack"] .content{min-height:clamp(170px,18vw,260px)}
+}
+.window{border:5px ridge #b9b6ce;background:linear-gradient(115deg,#30304e,#25253e);box-shadow:3px 4px 0 #29223f}
+.title{padding:4px 7px 4px 10px;background:linear-gradient(100deg,#8c438d,#397b91);border-bottom:3px ridge #aaa7bd;font-size:clamp(16px,1.65vw,25px)}
+.content{padding:clamp(13px,1.65vw,26px);font-size:clamp(15px,1.7vw,25px);line-height:1.65}
+.avatar{width:34%;margin:0 0 12px 16px;border:4px ridge #a46ca7}
+.chips{gap:8px}
+.chip{padding:6px 10px;font-size:.79em}
+.skill-mark{display:inline-block;min-width:1.15em;text-align:center;font-weight:bold;font-size:1.2em;vertical-align:middle}
+.project{position:relative;padding:9px 10px;margin-bottom:9px;min-height:clamp(56px,5.3vw,82px)}
+.project b{font-size:.88em}
+.project small{font-size:.69em;max-width:78%}
+.project .project-side{position:absolute;right:8px;top:8px;text-align:right;font-size:.64em;line-height:1.5}
+.project .view{display:block;background:#b9b5ca;color:#27243c;border:2px outset #ded9e9;padding:1px 5px;text-align:center}
+.pixel-icon{display:block;image-rendering:pixelated}
+@media(min-width:761px){#taskbar #settings{margin-left:auto}}
+#wallpaper{inset:0 0 38px;background-image:url("city-desktop.png");background-size:100% 100%;background-position:center;image-rendering:pixelated}
+.reference-icon{display:block;width:clamp(34px,4.6vw,66px);height:clamp(31px,4.1vw,59px);object-fit:fill}
+.icon span:last-child{font-size:clamp(11px,1.2vw,17px);font-weight:600;background:#302b49;padding:2px 4px}
+.window{border:5px ridge #c5c2d5;box-shadow:2px 3px 0 #29243e;background:linear-gradient(105deg,#30304f,#25253e)}
+.title{min-height:36px;border:2px solid #b7b3cb;border-bottom:3px solid #1e253e;padding:3px 6px 3px 9px}
+.title{cursor:grab;touch-action:none}
+.title:active{cursor:grabbing}
+.controls button{border:3px outset #c2bfd2;background:#aaa8bd;border-radius:0;box-shadow:1px 1px #26233c}
+.bevel,#taskbar button{border:3px outset #d1cedc;border-radius:0;background:#bdbaca}
+.chip,.project{border:3px outset #68678d;background:#45446b;border-radius:0}
+#taskbar{background:#bcb9c8;border-top:4px ridge #e0dde5}
+#taskbar button{font-size:14px}
+@media(min-width:761px){
+  h1{left:13%;top:6.3%;width:16.85%;aspect-ratio:226/74;background:url("heading-transparent.png") center/100% 100% no-repeat;font-size:0;text-shadow:none}
+  #icons{top:4%;gap:clamp(7px,1.1vh,14px)}
+  .window[data-name="Introduction"] .content{min-height:clamp(220px,24.6vw,355px)}
+  .window[data-name="Tech Stack"] .content{min-height:clamp(160px,17.3vw,250px)}
+}
+@media(max-width:760px){
+  .reference-icon{width:30px;height:28px}
+  .icon span:last-child{font-size:10px}
+}
+/* Pixel shortcuts, with a maximum of seven per column or row. */
+@media(min-width:761px){
+  #icons{width:12.8%;grid-template-columns:70% 30%;grid-template-rows:repeat(7,minmax(0,1fr)) auto}
+  #icons .icon:nth-child(-n+7){grid-column:1}
+  #icons .icon:nth-child(8){grid-column:2;grid-row:1}
+  #icons .hits{grid-column:1;grid-row:8}
+  #icons .icon:nth-child(8) span:last-child{font-size:clamp(10px,.95vw,15px)}
+}
+#icons .reference-icon{image-rendering:pixelated;object-fit:contain}
+#icons .icon span:last-child{
+  color:#f1edf8;background:#302b49;border:1px solid #50466d;
+  box-shadow:1px 1px #27233b;font-weight:500;letter-spacing:0;
+}
+@media(max-width:760px){
+  #icons{grid-template-columns:repeat(7,minmax(0,1fr));row-gap:3px}
+  .window,.window.maximized{max-height:60%}
+}
+@media(min-width:761px){
+  #icons{
+    width:9.7%;grid-template-columns:1fr;
+    grid-template-rows:repeat(7,minmax(0,1fr)) auto;
+  }
+}
+.start-mark{display:inline-block;width:16px;height:15px;vertical-align:middle;background:linear-gradient(to right,transparent 46%,#aaa 46%,#aaa 54%,transparent 54%),linear-gradient(to bottom,transparent 45%,#aaa 45%,#aaa 55%,transparent 55%),conic-gradient(#5e91c2 0 25%,#d7b34f 25% 50%,#69945a 50% 75%,#b95959 75%);border:1px solid #343348;transform:skew(-8deg)}
+#start-menu{position:fixed;bottom:38px;left:3px;z-index:100000;background:#bdbaca;border:4px outset #ddd9e6;padding:5px;min-width:170px;color:#27243c}
+#start-menu[hidden]{display:none}
+#start-menu button{display:block;width:100%;text-align:left;background:transparent;border:0;padding:7px 12px}
+#start-menu button:hover{background:#35355f;color:white}
+#tasks button{display:flex;align-items:center;gap:6px;min-width:120px;justify-content:flex-start;height:29px;padding:2px 9px;color:#25233d}
+.task-icon{width:20px;height:20px;object-fit:contain;flex:none;image-rendering:pixelated}
+#tasks button.task-minimized{border-style:inset}
+.system-tray{margin-left:auto;display:flex;align-items:center;gap:3px;border:2px inset #d5d2dd;padding:1px 3px;height:30px;background:#b7b4c4;flex:none}
+#taskbar .tray-button{display:grid;place-items:center;padding:2px;width:25px;height:23px;border:1px solid transparent;background:transparent;box-shadow:none}
+#taskbar .tray-button:hover{border:2px outset #d0cddd}
+.tray-button svg{width:19px;height:19px;shape-rendering:crispEdges}
+#clock{border:0;padding:3px 5px;font:14px Arial,sans-serif;cursor:pointer}
+.tray-popup{position:fixed;right:5px;bottom:42px;z-index:100001;background:#bdbaca;color:#29263d;border:4px outset #ddd9e6;box-shadow:2px 2px #28243b;padding:10px;display:grid;gap:8px;font:14px Arial,sans-serif}
+.tray-popup[hidden]{display:none}
+#volume-panel{min-width:175px}
+#volume-range{accent-color:#454675;width:155px}
+.mute-label{display:flex;align-items:center;gap:4px}
+#sound-preview{font-size:13px;padding:4px 8px}
+@media(max-width:760px){.system-tray{gap:0;padding:1px}#clock{font-size:11px;padding:2px}#taskbar .tray-button{width:22px}}
+/* Keep desktop shortcuts on one evenly spaced grid. */
+@media(min-width:761px){
+  #icons{
+    left:0;top:3.5%;bottom:3%;width:9.7%;
+    display:grid;grid-template-rows:repeat(8,minmax(0,1fr)) auto;
+    grid-template-columns:1fr;gap:0;align-items:center;justify-items:center;
+  }
+  #icons .icon{
+    width:100%;height:100%;min-height:0;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:3px;padding:2px 0;
+  }
+  #icons .reference-icon{
+    width:clamp(30px,4.1vw,58px);height:clamp(25px,5.9vh,48px);
+    object-fit:contain;flex:0 1 auto;min-height:0;
+  }
+  #icons .icon span:last-child{
+    display:block;line-height:1.15;max-width:100%;
+    font-size:clamp(11px,1.15vw,17px);padding:2px 4px;
+  }
+  #icons .hits{align-self:center;justify-self:center;margin-top:5px}
+  #icons .icon:hover span:last-child,#icons .icon:focus-visible span:last-child{
+    background:#383b76;outline:1px dotted #d8d2e9;
+  }
+}
+.resume-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.resume-actions a{font-size:15px;text-decoration:none;display:inline-block}
+.resume-viewer{width:100%;height:55vh;min-height:220px;background:#77758a;border:3px inset #aaa7bc}
+@media(max-width:760px){
+  #icons{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:start}
+  #icons .icon{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+  #icons .reference-icon{width:30px;height:28px;object-fit:contain}
+  #icons .icon span:last-child{padding:2px 1px;font-size:clamp(8px,2.2vw,11px)}
+}
+
+</style><style>
+/* explorer.css */
+.window[data-name="Projects"] .content{padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.window[data-name="Projects"]{height:72%}
+.window[data-name="Projects"].maximized{height:95%}
+.explorer{display:flex;flex-direction:column;flex:1;min-height:0;background:#292943;font:15px Arial,sans-serif}
+.explorer-toolbar,.explorer-address,.explorer-status{display:flex;align-items:center;gap:5px;background:#bdbaca;color:#25243c;padding:5px 7px;border-bottom:2px ridge #ded9e5}
+.explorer-toolbar button,.explorer-address button,.explorer-back{font:inherit;background:#bdbaca;color:#29263e;border:3px outset #d3cfdf;padding:4px 8px;border-radius:0}
+.explorer-toolbar button:disabled{color:#777487;cursor:default}
+.explorer-address label{font-weight:bold}
+.explorer-address input{min-width:0;flex:1;border:3px inset #d0ccdd;background:#eeebf4;color:#25233a;padding:4px 6px;font:14px monospace}
+.explorer-main{display:flex;flex:1;min-height:0}
+.explorer-nav{width:25%;min-width:110px;overflow:auto;background:#373650;border-right:3px ridge #aaa5be;padding:9px 6px;color:#e9e4f2}
+.explorer-nav>b{display:block;color:#c4bdd9;font-size:12px;letter-spacing:.04em;margin:5px 3px 8px}
+.explorer-nav button{display:flex;align-items:center;gap:5px;width:100%;text-align:left;color:inherit;background:transparent;border:1px solid transparent;padding:4px;font:inherit;font-size:13px}
+.explorer-nav button:hover,.explorer-nav button.selected{background:#505079;border-color:#79769a}
+.explorer-nav .folder-art{width:23px;height:20px;flex:none}
+.folder-tree{margin:3px 0 15px 10px;border-left:1px dotted #88829e;padding-left:5px}
+.folder-tree button{font-size:12px;line-height:1.3}
+.explorer-body{flex:1;overflow:auto;min-width:0;background:linear-gradient(115deg,#2b2c49,#25253e);padding:14px;color:#f0eaf8}
+.folder-heading{font-weight:bold;color:#cfc8e4;border-bottom:1px solid #585575;padding-bottom:7px;margin-bottom:12px}
+.folder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.folder-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 5px;color:#f3eefa;background:#3c3b5a;border:3px outset #65617e;text-align:center;font:15px Arial,sans-serif;min-height:108px}
+.folder-item:hover,.folder-item:focus-visible{background:#4a4871}
+.folder-art{width:48px;height:40px;image-rendering:pixelated}
+.folder-item small{display:block;color:#c9c3df;font-size:12px;margin-top:4px}
+.explorer-status{border:2px inset #d4d0df;padding:4px 7px;font-size:12px;justify-content:space-between}
+.case-study{max-width:850px;margin:auto;font:16px/1.5 Arial,sans-serif}
+.case-study h2{font-size:clamp(20px,2.2vw,32px);margin:10px 0 0;line-height:1.2}
+.case-study h3{font-size:18px;color:#d7a7dd;margin:16px 0 4px}
+.case-study p{margin:4px 0 8px}
+.case-study ul{padding-left:21px;margin:4px 0}
+.case-subtitle,.art-caption{color:#bcb6d3}
+.case-tags{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 14px}
+.case-tags span{background:#48456a;border:2px outset #6d678e;padding:3px 7px;font-size:13px}
+.repo-link{display:inline-block;text-decoration:none;font-size:14px}
+.contact-links{display:flex;flex-wrap:wrap;gap:8px}
+.contact-links a{font-size:15px;text-decoration:none}
+.case-art{border:4px ridge #aaa6c0;background:#35334f;margin:12px 0 2px;min-height:125px;padding:0 12px 9px;overflow:hidden}
+.mini-title{background:linear-gradient(90deg,#85418a,#36768a);padding:4px 8px;margin:0 -12px 8px;font-size:13px;font-weight:bold}
+.mini-chart{height:80px;display:flex;align-items:flex-end;gap:8%;padding:0 12% 5px;border-bottom:2px solid #8886a8;background:repeating-linear-gradient(to top,transparent 0 19px,#484664 20px 21px)}
+.mini-chart i{flex:1;background:linear-gradient(#bd82c5,#685c9c);border:2px outset #8e79ae}
+.mini-voice,.mini-chat{display:grid;gap:4px;font:13px monospace}
+.mini-voice span{color:#e0a5d8;font-size:24px}
+.mini-voice div,.mini-chat div{background:#4b496b;border:2px outset #696482;padding:5px 9px}
+.art-caption{font-size:11px}
+@media(max-width:760px){
+  .window[data-name="Projects"]{height:60%}
+  .explorer-nav{min-width:75px;width:24%;padding:4px 2px}
+  .explorer-nav button,.folder-tree button{font-size:11px}
+  .explorer-toolbar button,.explorer-address button{padding:3px 4px;font-size:12px}
+  .explorer-body{padding:8px}
+  .folder-grid{grid-template-columns:1fr}
+}
+
+</style><style>
+/* sections.css */
+#desktop h1.app-heading{left:13.2%;top:5.4%;width:auto;aspect-ratio:auto;background:none;font:800 clamp(38px,6.2vw,96px)/1 Arial,sans-serif;letter-spacing:-.045em;color:#302442;text-shadow:2px 2px #b783b2}
+#desktop.app-view .window:not(.active-window){visibility:hidden}
+.window[data-name="Projects"]{height:70%}
+.window[data-name="Projects"] .explorer{background:#bdbaca;color:#26243b}
+.window[data-name="Projects"] .explorer-body{background:#c6c3d2;color:#25243a;padding:12px}
+.window[data-name="Projects"] .folder-heading{color:#34304b;border-bottom:2px groove #aaa5bc}
+.window[data-name="Projects"] .explorer-nav{background:#b6b3c7;color:#29263e}
+.window[data-name="Projects"] .explorer-nav>b{color:#49445c}
+.window[data-name="Projects"] .explorer-nav button:hover,.window[data-name="Projects"] .explorer-nav .selected{background:#665d91;color:white}
+.window[data-name="Projects"] .folder-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+.gallery-card{background:#c5c2d2;border:3px outset #e0dce7;padding:7px;min-width:0;display:flex;flex-direction:column;gap:5px;color:#29253e}
+.cover-button{border:3px inset #9c97af;padding:0;background:#302b49;display:block;width:100%;line-height:0}
+.gallery-cover{width:100%;height:auto;display:block}
+.gallery-card>b{font-size:15px;line-height:1.2}
+.gallery-card>small{font-size:12px;line-height:1.3;color:#514a65}
+.gallery-tags{display:flex;flex-wrap:wrap;gap:3px}
+.gallery-tags span{font-size:10px;background:#aaa5bc;border:1px outset #c7c2d5;padding:2px 4px}
+.gallery-actions{display:flex;gap:4px;margin-top:auto;flex-wrap:wrap}
+.gallery-actions a,.gallery-actions button,.gallery-filters button{font:12px Arial,sans-serif;color:#29253e;background:#bdbaca;border:2px outset #dcd8e5;padding:4px 6px;text-decoration:none}
+.gallery-filters{display:flex;justify-content:center;gap:5px;padding:5px;background:#bdbaca;border-top:2px ridge #d5d0df}
+.gallery-filters .chosen{border-style:inset;background:#aaa5be}
+.window[data-name="Projects"] .case-study{background:#d0cddb;border:3px inset #aaa5bc;padding:12px;color:#29253e}
+.window[data-name="Projects"] .case-study h3{color:#594272}
+.window[data-name="Projects"] .case-subtitle,.window[data-name="Projects"] .art-caption{color:#5b536c}
+.window[data-name="Projects"] .case-tags span{color:white}
+.window[data-name="Experience"] .content,.window[data-name="Skills"] .content,.window[data-name="About"] .content,.window[data-name="Contact"] .content{padding:12px;font:16px/1.45 Arial,sans-serif}
+.experience-layout,.about-layout,.mail-layout{display:flex;gap:12px}
+.timeline{flex:1;min-width:0}
+.timeline h2,.bio-panel h2{font-size:20px;margin:0 0 10px}
+.timeline article{border-left:3px solid #ad91c4;padding:0 0 5px 16px;position:relative}
+.timeline article:before{content:"";position:absolute;left:-6px;top:5px;width:9px;height:9px;background:#d2b9df;border:1px solid #66567f}
+.timeline small{display:block;color:#c6bddc;margin:4px 0}
+.timeline ul{padding-left:18px}
+.section-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.section-actions a,.mail-layout a{text-decoration:none}
+.section-actions .bevel,.mail-layout .bevel{font:14px Arial,sans-serif;padding:6px 9px}
+.cert-panel,.profile-panel{border:3px inset #77718e;background:#393653;padding:9px}
+.cert-panel{width:23%;min-width:115px}
+.cert-panel h3,.profile-panel h3{font-size:15px;margin:0 0 8px}
+.cert-panel div{text-align:center;padding:7px;border-top:1px solid #625b7a;color:#cbb4df}
+.cert-panel small{display:block;font-size:12px;color:#eee6f6}
+.skills-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;background:#bdbaca;padding:8px;border:3px inset #d4d0df;color:#29253e}
+.skills-panel section{border:3px inset #d6d2e0;padding:9px;background:#c6c3d2}
+.skills-panel h3{font-size:16px;margin:0 0 7px}
+.skill-row{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:13px;padding:3px 0}
+.skill-row i{width:38%;height:9px;flex:none;background:repeating-linear-gradient(to right,#775695 0 5px,#c6c3d2 5px 7px)}
+.profile-panel{width:29%;min-width:125px;background:#bdbaca;color:#29253e}
+.profile-panel .avatar{float:none;width:100%;margin:0 0 8px}
+.profile-panel p{font-size:13px;margin:4px 0}
+.bio-panel{flex:1}
+.mail-panel{background:#c2bfd0;color:#29253e;border:3px inset #ded9e7}
+.mail-toolbar{padding:6px 9px;background:#b3afc3;border-bottom:2px ridge #dcd8e5;font-weight:bold;font-size:14px}
+.mail-layout{padding:10px}
+.mail-layout aside{display:flex;flex-direction:column;gap:6px;width:24%;min-width:105px;font-size:13px}
+.mail-layout aside .bevel{text-align:center}
+#contact-form{flex:1;min-width:0}
+#contact-form label{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:start;gap:5px;font-size:14px;margin-bottom:6px}
+#contact-form input,#contact-form textarea{font:14px Arial,sans-serif;color:#29253e;border:3px inset #ddd9e6;background:#efedf5;padding:4px;min-width:0;width:100%;border-radius:0}
+.window[data-name="Education"] .content{padding:14px;font:16px/1.45 Arial,sans-serif}
+.education-panel h2{font-size:20px;margin:0 0 12px}
+.academic-timeline{border-left:3px solid #ad91c4;padding-left:16px}
+.academic-record{position:relative;border-bottom:1px solid #635a79;padding:0 0 10px;margin:0 0 10px}
+.academic-record:before{content:"";position:absolute;left:-22px;top:5px;width:9px;height:9px;background:#d2b9df;border:1px solid #66567f}
+.academic-record h3,.focus-title{font-size:17px;margin:0 0 3px}
+.academic-record p{font-size:14px;color:#c9c1df;margin:0 0 6px}
+.academic-score{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px}
+.score-track{height:14px;width:min(220px,45%);padding:2px;border:2px inset #aaa4bb;background:#24243e}
+.score-track i{display:block;height:100%;background:repeating-linear-gradient(to right,#b78bce 0 7px,#73548e 7px 9px)}
+.intro-story h2{font-size:1.05em;line-height:1.25;margin:0 0 10px;color:#fff}
+.intro-story p{line-height:1.45;margin:0 0 12px}
+.window[data-name="Introduction"] .content{font-size:clamp(15px,1.45vw,22px)}
+.story-bio{line-height:1.55}
+.story-bio h2{font-size:clamp(22px,2.3vw,34px);margin:0 0 3px}
+.story-bio p{margin:0 0 12px}
+.story-eyebrow{font-size:11px;font-weight:bold;letter-spacing:.15em;color:#d3abd9}
+.story-role{font-weight:bold;color:#d7b0e1;font-size:15px}
+.cert-panel .cert-card{
+  display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;
+  text-align:left;background:#45405e;color:#f1eafa;border:3px outset #77708f;
+  padding:6px;margin:0 0 8px;font:13px/1.3 Arial,sans-serif;
+}
+.cert-panel .cert-card:hover{background:#565074}
+.cert-panel .cert-card small{color:#d1c5e1;font-size:11px}
+.certificate-preview{
+  background:linear-gradient(135deg,#554b70,#332c49);border:2px inset #9389aa;
+  padding:7px;display:flex;align-items:center;justify-content:center;
+}
+.cert-paper{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:100%;min-height:52px;padding:5px 4px;background:#e6dece;color:#433750;
+  border:2px double var(--cert-color);text-align:center;font:8px/1.15 Arial,sans-serif;
+}
+.cert-paper .cert-rule{width:45%;height:2px;background:var(--cert-color);margin-bottom:3px}
+.cert-paper small{font-size:7px!important;color:#625573!important}
+.cert-paper i{color:var(--cert-color);font-style:normal;font-size:10px}
+.certificate-detail{display:grid;grid-template-columns:minmax(140px,35%) 1fr;gap:16px;align-items:start}
+.certificate-detail>.certificate-preview{padding:14px}
+.certificate-detail .cert-paper{min-height:150px;font-size:15px;padding:12px}
+.certificate-detail .cert-paper small{font-size:12px!important}
+.certificate-detail .cert-paper i{font-size:20px}
+.certificate-detail h2{font-size:22px;line-height:1.2;margin:4px 0}
+.certificate-detail h3{font-size:16px;margin:12px 0 4px}
+.certificate-detail p{margin:4px 0}
+.cert-issuer{color:#d0bedf}
+@media(max-width:760px){.certificate-detail{grid-template-columns:1fr}}
+.experience-layout{flex-direction:column;gap:14px}
+.cert-panel.cert-strip{width:100%;min-width:0;padding:9px}
+.cert-strip-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.cert-panel .cert-strip-items{padding:0;border:0;text-align:left}
+.cert-panel .certificate-preview{border:2px inset #9389aa}
+.cert-panel .cert-paper{border:2px double var(--cert-color)}
+.cert-strip .cert-card{
+  display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;
+  align-content:center;align-items:center;column-gap:6px;row-gap:2px;
+  padding:5px;margin:0;min-width:0;
+}
+.cert-strip .cert-card .certificate-preview{grid-row:1 / 3;padding:2px}
+.cert-strip .cert-paper{min-height:31px;font-size:4px;padding:2px;border-width:1px}
+.cert-strip .cert-paper small{font-size:4px!important}
+.cert-strip .cert-paper i{font-size:5px}
+.cert-strip .cert-card b{font-size:13px}
+.cert-strip .cert-card small{font-size:10px}
+.certificate-detail{grid-template-columns:minmax(180px,45%) 1fr;padding:5px}
+.certificate-detail .cert-paper{min-height:200px}
+@media(max-width:760px){
+  .cert-strip-items,.certificate-detail{grid-template-columns:1fr}
+}
+.cert-panel.cert-strip{
+  background:#bdbaca;color:#29253e;border:3px inset #ded9e7;padding:10px;
+}
+.cert-strip h3{font-size:17px;margin:0 0 3px}
+.cert-heading-icon{width:23px;height:20px;vertical-align:middle}
+.cert-hint{font:12px/1.4 Arial,sans-serif;color:#554d67;margin:0 0 8px}
+.cert-panel .cert-strip-items{display:flex;flex-wrap:wrap;gap:6px}
+.cert-strip .cert-card{
+  display:inline-flex;align-items:center;justify-content:center;width:auto;
+  background:#c9c5d5;color:#29253e;border:3px outset #e0dce7;
+  padding:5px 9px;cursor:zoom-in;
+}
+.cert-strip .cert-card:hover{background:#ddd6ea}
+.cert-strip .cert-card b{font-size:13px;font-weight:600}
+.dispatch-panel{font:14px/1.45 monospace;background:#302944;color:#eee6f5;border:3px ridge #817894}
+.dispatch-header{background:#211d33;border:3px inset #655c7c;padding:8px 10px;overflow-wrap:anywhere}
+.dispatch-header span{color:#c9a6df}
+.dispatch-header em{color:#8cdbac;font-style:normal}
+.dispatch-layout{display:grid;grid-template-columns:minmax(145px,38%) minmax(0,1fr);gap:10px;padding:14px 9px 9px}
+.dispatch-box{position:relative;min-width:0;border:2px solid #706580;padding:10px 9px 9px}
+.dispatch-box h3{
+  display:table;margin:-19px 0 9px;padding:0 4px;background:#302944;
+  color:#f0e8f5;font:bold 14px/1.4 monospace;letter-spacing:.03em;
+}
+.social-card{
+  display:flex;align-items:center;gap:7px;width:100%;text-align:left;
+  background:#47415f;border:3px outset #77708e;color:#f1eaf8;
+  padding:6px 7px;text-decoration:none;margin:0 0 7px;font:14px Arial,sans-serif;
+}
+.social-card .brand-logo,.social-symbol{width:23px;height:23px;flex:none}
+.social-symbol{font:bold 15px/23px Arial,sans-serif;text-align:center;background:#66577b;color:#e9dcf3}
+.social-card small{display:block;font:11px/1.3 monospace;color:#c7bdd8;overflow-wrap:anywhere}
+.dispatch-mail-art{color:#d7c4e7;font-size:30px;margin:12px 2px 0}
+.dispatch-mail-art span{color:#79bcd2;font:20px monospace}
+#contact-form label{grid-template-columns:70px minmax(0,1fr);align-items:center;font:13px monospace;color:#d9cce7;margin-bottom:8px}
+#contact-form input,#contact-form textarea{
+  background:#211d33;color:#eee6f5;border:3px inset #655c7c;
+  font:14px/1.4 monospace;padding:5px 6px;
+}
+#contact-form input::placeholder,#contact-form textarea::placeholder{color:#a99dbb}
+#contact-form .message-label{grid-template-columns:1fr;gap:5px}
+#contact-form textarea{resize:vertical;min-height:90px}
+.dispatch-actions{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.dispatch-actions .bevel{font:13px Arial,sans-serif;padding:6px 8px}
+.dispatch-status{border-top:3px ridge #817894;background:#28223a;padding:5px 8px;color:#c8bcd9;font-size:12px}
+.dispatch-status[data-state="success"]{color:#a1e3b6}
+.dispatch-status[data-state="error"]{color:#ffb4b4}
+#contact-form button:disabled{opacity:.7;cursor:wait}
+.contact-feedback{margin-top:10px;padding:8px;border:2px inset #77718d;font:14px/1.4 Arial,sans-serif}
+.contact-feedback[hidden]{display:none}
+.contact-feedback[data-state="success"]{background:#243e35;color:#b6efc7}
+.contact-feedback[data-state="error"]{background:#492b3a;color:#ffc1c1}
+#copy-status{color:#b9e2cb;font:12px monospace;overflow-wrap:anywhere}
+.social-card{min-height:36px}
+.mail-button-icon{width:25px;height:23px;object-fit:contain;flex:none}
+.dispatch-mail-art img{width:70px;height:48px;object-fit:contain;image-rendering:pixelated}
+@media(max-width:760px){
+  .dispatch-layout{grid-template-columns:1fr;gap:16px}
+  #contact-form label{grid-template-columns:1fr;gap:4px}
+  #contact-form input,#contact-form textarea{font-size:16px}
+}
+@media(max-width:760px){
+  #desktop h1.app-heading{left:5%;top:2%;font-size:38px}
+  .window[data-name="Projects"]{height:60%}
+  .window[data-name="Projects"] .folder-grid{grid-template-columns:1fr}
+  .gallery-card{padding:5px}
+  .experience-layout,.about-layout,.mail-layout{flex-direction:column}
+  .cert-panel,.profile-panel,.mail-layout aside{width:100%}
+  .profile-panel .avatar{width:80px}
+  .skills-panel{grid-template-columns:1fr}
+}
+
+</style><style>
+/* typography.css */
+@font-face{
+  font-family:"Retro Desktop Pixel";
+  src:url("retro-heading.ttf") format("truetype");
+  font-weight:800;font-style:normal;font-display:swap;
+}
+#desktop h1,#desktop h1.app-heading{
+  left:13.2%;top:5.4%;width:auto;height:auto;aspect-ratio:auto;
+  background:none;font-family:"Retro Desktop Pixel",monospace;
+  font-size:clamp(42px,6.2vw,96px);font-weight:800;line-height:1.1;
+  letter-spacing:0;color:#302442;text-shadow:3px 3px #b783b2;
+}
+.window .title>span{
+  font-family:"Retro Desktop Pixel",Arial,sans-serif;
+  font-size:clamp(16px,1.65vw,24px);font-weight:800;line-height:1.15;
+  letter-spacing:0;
+}
+@media(max-width:760px){
+  #desktop h1,#desktop h1.app-heading{left:5%;top:2%;font-size:clamp(30px,8vw,46px)}
+  .window .title>span{font-size:16px}
+}
+
+</style><style>
+/* cursors.css */
+@media (pointer:fine){
+  html,body,#desktop{cursor:url("cursor-arrow.svg") 2 1,default}
+  button,a[href],.cover-button,.folder-item,#clock,input[type="range"],input[type="checkbox"]{
+    cursor:url("cursor-hand.svg") 12 3,pointer;
+  }
+  .title,.title:active{cursor:url("cursor-move.svg") 16 16,move}
+  .title button{cursor:url("cursor-hand.svg") 12 3,pointer}
+  input:not([type="range"]):not([type="checkbox"]),textarea{cursor:text}
+  button:disabled{cursor:not-allowed}
+}
+
+</style><style>
+/* assistant.css */
+.intro-kicker{font-size:.55em!important;font-weight:bold;letter-spacing:.13em;color:#d3abd9;margin-bottom:8px!important}
+.desktop-helper{position:fixed;right:10px;bottom:40px;z-index:10000;display:flex;align-items:flex-end;gap:4px;pointer-events:none}
+.helper-character,.helper-bubble{pointer-events:auto}
+.helper-character{border:0;background:none;padding:0;width:72px;height:82px;filter:drop-shadow(2px 3px 1px #25213d88)}
+.helper-character img{width:100%;height:100%;animation:helper-bob 3.5s ease-in-out infinite}
+.helper-bubble{position:relative;width:225px;background:#fff2c6;color:#302941;border:3px outset #e4d9b5;padding:10px 12px;box-shadow:2px 3px #302a43;font:14px/1.4 Arial,sans-serif;margin-bottom:18px}
+.helper-bubble[hidden]{display:none}
+.helper-bubble:after{content:"";position:absolute;right:-11px;bottom:18px;width:14px;height:14px;background:#fff2c6;border-top:2px solid #b5a98b;border-right:2px solid #b5a98b;transform:rotate(45deg)}
+.helper-bubble b{display:block;padding-right:15px}
+.helper-bubble p{margin:5px 0 8px}
+.helper-close{position:absolute;right:3px;top:3px;background:#d2c7ad;border:2px outset #eee3c5;color:#302941;padding:0;width:19px;height:19px;line-height:13px}
+.helper-links{display:flex;gap:4px;flex-wrap:wrap}
+.helper-links button{font:12px Arial,sans-serif;background:#d9cfb9;color:#302941;border:2px outset #eee3c5;padding:4px 6px}
+@keyframes helper-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(max-width:760px){.helper-character{width:46px;height:52px}.helper-bubble{width:190px;font-size:12px}.desktop-helper{right:3px}}
+@media(prefers-reduced-motion:reduce){.helper-character img{animation:none}}
+.helper-bubble{
+  width:min(340px,calc(100vw - 24px));padding:0;margin:0 4px 5px 0;
+  background:#faf6dc;border:2px solid #4d493d;box-shadow:3px 3px #29243b;
+}
+.helper-bubble:after{background:#faf6dc;border-color:#4d493d;right:34px;bottom:-9px}
+.helper-header{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-bottom:1px solid #c8c2a8}
+.helper-header b{padding:0;font-size:15px}
+.helper-close{position:static;border:0;background:transparent;font-size:19px;width:22px;height:22px;line-height:20px}
+.helper-inner{padding:9px 10px;max-height:min(65vh,500px);overflow:auto}
+.helper-greeting{margin:0 0 8px!important}
+.helper-conversation:empty{display:none}
+.helper-conversation{border:2px inset #d2cdb6;background:#fffbed;padding:7px;margin:7px 0;max-height:170px;overflow:auto}
+.helper-question{font-weight:bold;margin:0 0 4px!important;color:#534475}
+.helper-answer{margin:0 0 6px!important}
+.helper-conversation button,.helper-form button,.helper-links button{
+  border:2px outset #d8d5d3;background:#e5e2da;color:#242239;border-radius:0;
+  padding:4px 7px;font:12px Arial,sans-serif;
+}
+.helper-links{gap:4px;margin:7px 0}
+.helper-form{display:flex;gap:4px}
+.helper-form input{flex:1;min-width:0;border:2px inset #d0cbb9;background:#fffdf1;color:#302941;padding:5px;font:13px Arial,sans-serif}
+/* Match the portfolio's window chrome. */
+.helper-bubble{
+  background:linear-gradient(110deg,#30304f,#25253e);
+  color:#f1ebf8;border:4px ridge #b9b6ce;
+  box-shadow:3px 4px #29243e;
+}
+.helper-bubble:after{background:#292943;border-color:#aaa7c0}
+.helper-header{
+  background:linear-gradient(100deg,#8c438d,#397b91);
+  border-bottom:3px ridge #b9b6ce;padding:4px 6px 4px 10px;
+}
+.helper-header b{color:#fff;font-family:"Retro Desktop Pixel",Arial,sans-serif;font-size:20px}
+.helper-close{background:#b5b2c8;border:3px outset #d1cedc;color:#29243e;line-height:13px}
+.helper-conversation{background:#34334f;border:3px inset #77728e;color:#f1ebf8}
+.helper-question{color:#d7a7dd}
+.helper-conversation button,.helper-form button,.helper-links button{
+  background:#48476b;color:#f1ebf8;border:3px outset #777498;
+}
+.helper-conversation button:hover,.helper-form button:hover,.helper-links button:hover{background:#59547f}
+.helper-form input{background:#292943;color:#f1ebf8;border:3px inset #aaa5bc}
+.helper-form input::placeholder{color:#bdb6d2}
+.desktop-helper{
+  right:14px;bottom:40px;flex-direction:column;align-items:flex-end;gap:0;
+}
+.helper-character{
+  width:94px;height:101px;
+  filter:drop-shadow(2px 3px 2px #201b35) drop-shadow(0 0 3px #e7ddff88);
+}
+.helper-bubble{width:260px;margin:0 5px 4px 0}
+.helper-bubble:after{
+  right:32px;bottom:-10px;border:0;
+  border-right:2px solid #b5a98b;border-bottom:2px solid #b5a98b;
+}
+@media(max-width:760px){
+  .desktop-helper{right:4px}
+  .helper-character{width:60px;height:65px}
+  .helper-bubble{width:205px}
+}
+.helper-character img{
+  transform-origin:50% 88%;
+  animation:helper-wiggle 3.2s ease-in-out infinite;
+}
+@keyframes helper-wiggle{
+  0%,100%{transform:translateX(0) rotate(0deg)}
+  20%{transform:translateX(-3px) rotate(-5deg)}
+  40%{transform:translateX(3px) rotate(5deg)}
+  60%{transform:translateX(-2px) rotate(-3deg)}
+  80%{transform:translateX(1px) rotate(2deg)}
+}
+@media(prefers-reduced-motion:reduce){.helper-character img{animation:none}}
+
+</style><style>
+/* mobile.css */
+@media(max-width:760px){
+  html{scroll-padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+  body{overflow-x:hidden;overflow-y:auto;padding-bottom:calc(48px + env(safe-area-inset-bottom));min-height:100dvh}
+  #wallpaper{inset:0;background-size:cover;background-position:50% 50%}
+  #stars{inset:0 0 auto;height:45vh}
+  #desktop{
+    height:auto;min-height:calc(100dvh - 48px);overflow:visible;
+    display:flex;flex-direction:column;gap:14px;padding:18px 12px 24px;
+  }
+  #desktop h1,#desktop h1.app-heading{
+    position:static;order:0;margin:0 3px;width:auto;height:auto;
+    font-size:clamp(32px,9vw,58px);line-height:1.15;
+    overflow-wrap:anywhere;
+  }
+  #icons{
+    position:static;order:1;width:100%;display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;
+    gap:8px 4px;align-items:start;
+  }
+  #icons .icon{
+    min-width:0;min-height:62px;width:100%;height:auto;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  }
+  #icons .reference-icon{width:38px;height:38px;object-fit:contain}
+  #icons .icon span:last-child{font-size:12px;line-height:1.2;padding:2px 4px;max-width:100%}
+  #icons .hits{display:none}
+  #windows{order:2;display:flex;flex-direction:column;gap:12px;min-width:0}
+  #desktop .window,#desktop .window.maximized{
+    position:relative;left:auto!important;top:auto!important;width:100%!important;
+    height:auto!important;max-height:none!important;min-width:0;overflow:hidden;
+    visibility:visible;
+  }
+  #desktop .window:not(.mobile-active){display:none}
+  #desktop:not(.app-view) .window[data-name="Introduction"],
+  #desktop:not(.app-view) .window[data-name="Tech Stack"],
+  #desktop:not(.app-view) .window[data-name="Featured Projects"]{display:flex}
+  #desktop.app-view .window:not(.active-window){display:none;visibility:hidden}
+  #desktop .window[hidden]{display:none!important}
+  #desktop .window .content{
+    padding:12px;min-height:0!important;overflow:visible;
+    font-size:16px;line-height:1.5;
+  }
+  #desktop .window[data-name="Projects"] .content{padding:0}
+  #desktop .title{cursor:default;touch-action:auto;min-height:36px;gap:4px}
+  #desktop .title>span{font-size:16px;overflow-wrap:anywhere}
+  #desktop .controls{flex:none}
+  #desktop .controls button{width:28px;height:28px}
+  .window .avatar{width:31%;max-width:120px;margin:0 0 8px 9px}
+  .window .bevel,.window .chip{max-width:100%;white-space:normal}
+  .intro-story p{margin-bottom:9px}
+  .intro-kicker{font-size:10px!important}
+  .window[data-name="Featured Projects"] .project{min-height:64px}
+  .window[data-name="Featured Projects"] .project small{font-size:12px}
+  .window[data-name="Projects"] .explorer{min-height:0}
+  .explorer-toolbar{flex-wrap:wrap}
+  .explorer-toolbar button,.explorer-address button{min-height:34px}
+  .explorer-address{gap:4px;flex-wrap:wrap}
+  .explorer-address label{font-size:12px}
+  .explorer-address input{font-size:12px}
+  .explorer-main{display:flex;flex-direction:column;min-height:0}
+  .explorer-nav{
+    width:100%;min-width:0;padding:5px;display:flex;align-items:center;
+    flex-wrap:wrap;gap:4px;border-right:0;border-bottom:2px ridge #aaa5be;
+  }
+  .explorer-nav>b,.explorer-nav .folder-tree{display:none}
+  .explorer-nav button{width:auto;min-height:30px;padding:3px 6px}
+  .window[data-name="Projects"] .explorer-body{overflow:visible;padding:8px}
+  .window[data-name="Projects"] .folder-grid{grid-template-columns:1fr}
+  .gallery-card{padding:8px;gap:6px}
+  .gallery-cover{max-height:160px}
+  .gallery-actions a,.gallery-actions button,.gallery-filters button{min-height:32px}
+  .gallery-filters{flex-wrap:wrap}
+  .case-study{font-size:15px}
+  .experience-layout,.about-layout,.mail-layout{flex-direction:column;gap:10px}
+  .cert-panel,.profile-panel,.mail-layout aside{width:100%;min-width:0}
+  .profile-panel .avatar{float:left;width:85px;margin:0 10px 5px 0}
+  .skills-panel{grid-template-columns:1fr}
+  .mail-layout aside{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap}
+  #contact-form label{grid-template-columns:1fr;gap:2px}
+  #contact-form input,#contact-form textarea,.helper-form input{font-size:16px}
+  .resume-viewer{height:60vh;min-height:280px}
+  #taskbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:10001;
+    height:calc(48px + env(safe-area-inset-bottom));padding:3px 4px calc(3px + env(safe-area-inset-bottom));
+    gap:4px;
+  }
+  #tasks{min-width:0;scrollbar-width:none}
+  #tasks::-webkit-scrollbar{display:none}
+  #tasks button{min-width:110px;height:30px}
+  .system-tray{margin-left:auto}
+  #start-menu{bottom:calc(48px + env(safe-area-inset-bottom))}
+  .tray-popup{bottom:calc(52px + env(safe-area-inset-bottom))}
+  .desktop-helper{right:6px;bottom:calc(51px + env(safe-area-inset-bottom));z-index:10002}
+  .helper-character{width:60px;height:65px}
+  .helper-bubble{width:min(320px,calc(100vw - 18px))}
+  .helper-inner{max-height:48dvh}
+}
+/* One vertical scroll surface on phones, including iOS Safari. */
+@media(max-width:760px){
+  html{height:auto;min-height:100%;overflow-y:auto;overscroll-behavior-y:auto}
+  body{height:auto;overflow:visible;overscroll-behavior-y:auto}
+  html:has(body.boot-active){overflow:hidden}
+  #desktop,#windows,#desktop .window .content{overflow:visible}
+  #desktop .window{overflow:visible}
+  #desktop .window .title{border-radius:0}
+  #desktop .window[data-name="Projects"] .content,
+  #desktop .window[data-name="Tech Stack"] .content{overflow:visible}
+  #taskbar #tasks{touch-action:pan-x;-webkit-overflow-scrolling:touch}
+  .helper-inner{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+}
+@media(min-width:520px) and (max-width:760px){
+  .window[data-name="Projects"] .folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skills-panel{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:360px){
+  #desktop{padding-left:8px;padding-right:8px}
+  #icons .icon span:last-child{font-size:11px}
+  #taskbar .tray-button{width:19px}
+  #tasks button{min-width:95px;font-size:12px}
+}
+/* Keep task labels readable while the task strip scrolls independently. */
+@media(max-width:760px){
+  #taskbar #tasks{
+    display:flex;flex:1 1 0;min-width:0;gap:5px;overflow-x:auto;
+    overflow-y:hidden;overscroll-behavior-x:contain;
+  }
+  #taskbar #tasks button{
+    flex:0 0 auto;width:max-content;min-width:0;max-width:160px;
+    display:flex;align-items:center;gap:5px;padding:3px 7px;
+    white-space:nowrap;overflow:hidden;
+  }
+  #taskbar #tasks button span{
+    display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;font-size:12px;line-height:1.2;
+  }
+  #taskbar .system-tray,#taskbar #start{flex:0 0 auto}
+}
+
+</style><style>
+/* tech-stack.css */
+.window[data-name="Tech Stack"] .content{padding:10px 12px}
+.tech-compact{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.tech-compact button{
+  display:grid;place-items:center;min-width:0;min-height:40px;padding:4px;
+  background:#45446b;border:3px outset #69678e;border-radius:0;
+}
+.tech-icon{width:32px;height:32px;display:block;flex:none}
+.tech-compact button:hover,.tech-row:hover,.inspect-project:hover{background:#5b5683}
+.tech-full{display:none}
+.window[data-name="Tech Stack"].maximized .tech-compact{display:none}
+.window[data-name="Tech Stack"].maximized .tech-full{
+  display:grid;grid-template-columns:minmax(200px,42%) minmax(0,1fr);gap:16px;
+  font:16px/1.45 Arial,sans-serif;align-items:start;
+}
+.tech-list{display:grid;gap:6px}
+.tech-list h3,.tech-inspector h3{margin:0 0 6px;font-size:18px;color:#f2eafa}
+.tech-row{
+  display:flex;align-items:center;gap:9px;text-align:left;padding:5px 9px;
+  background:#45446b;border:3px outset #69678e;color:#f0eaf8;min-height:44px;
+}
+.tech-row .tech-icon{width:27px;height:27px}
+.tech-row small{margin-left:auto;color:#d2cbe4;font-size:12px;white-space:nowrap}
+.tech-meter{
+  margin-left:auto;width:clamp(28px,5vw,76px);height:10px;flex:none;
+  background:repeating-linear-gradient(to right,transparent 0 6px,#45446b 6px 8px),
+    linear-gradient(to right,#bba3db var(--coverage),#6a6688 var(--coverage));
+  border:1px solid #8e85a8;
+}
+.tech-row small{margin-left:0}
+.tech-row.selected{background:#bcb5d3;color:#29253e;border-style:inset}
+.tech-row.selected small{color:#48415c}
+.tech-inspector{
+  border:3px groove #817a9d;background:#2d2d4a;padding:12px;min-height:250px;
+}
+.inspect-name{display:flex;align-items:center;gap:8px;font-size:20px}
+.inspect-name .tech-icon{width:38px;height:38px}
+.tech-inspector h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#c8bddc;margin:16px 0 4px}
+.tech-inspector p{margin:0 0 8px}
+.inspect-project{
+  display:flex;align-items:center;gap:7px;text-align:left;width:100%;padding:5px 7px;
+  border:2px outset #69678e;background:#45446b;color:#f0eaf8;margin:4px 0;
+}
+.inspect-project small{display:block;font-size:12px;color:#c9c2dc}
+.tech-inspector .section-actions a{text-decoration:none}
+@media(max-width:760px){
+  .tech-compact{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .window[data-name="Tech Stack"].maximized .tech-full{grid-template-columns:1fr;gap:10px}
+}
+/* Compact desktop tile view */
+.window[data-name="Tech Stack"] .tech-caption{
+  margin:0 0 8px;font-size:clamp(14px,1.35vw,20px);line-height:1.25;
+}
+.tech-compact{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tech-compact button{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;min-height:clamp(49px,5.2vw,76px);padding:4px 2px;
+  background:linear-gradient(135deg,#504c78,#403e67);
+  border:3px outset #77729b;color:#f3edf9;
+  font:clamp(11px,1.05vw,16px)/1.15 Arial,sans-serif;
+}
+.tech-compact .tech-icon{width:clamp(22px,2.6vw,38px);height:clamp(22px,2.6vw,38px)}
+.window[data-name="Tech Stack"]:not(.maximized) .content{cursor:pointer}
+.window[data-name="Tech Stack"].maximized .tech-caption{display:none}
+.window[data-name="Tech Stack"].maximized{
+  left:10%!important;top:2%!important;width:88%!important;height:95%!important;
+}
+.window[data-name="Tech Stack"].maximized .content{padding:14px;overflow:hidden}
+.window[data-name="Tech Stack"].maximized .tech-stack{height:100%;min-height:0}
+.window[data-name="Tech Stack"].maximized .tech-full{
+  height:100%;grid-template-columns:minmax(220px,46%) minmax(0,1fr);
+  gap:16px;align-items:stretch;
+}
+.tech-list,.tech-inspector{
+  border:2px solid #777397;background:#30304f;padding:10px;
+  min-height:0;overflow:auto;
+}
+.tech-list{display:flex;flex-direction:column;gap:6px}
+.tech-list h3,.tech-inspector h3{font-size:17px;font-weight:600;margin:0 0 5px}
+.tech-row{min-height:42px;flex:none;padding:5px 7px;border:3px outset #736e98}
+.tech-row .tech-icon{width:26px;height:26px}
+.tech-row b{font-size:15px}
+.tech-row small{font-size:11px}
+.tech-meter{width:clamp(30px,5vw,85px)}
+.tech-inspector{padding:12px}
+.tech-inspector h3{border-bottom:1px solid #6d678c;padding-bottom:7px}
+.inspect-name{margin:8px 0}
+.tech-inspector h4{font-size:12px;letter-spacing:.04em;margin:14px 0 5px}
+.tech-inspector p{font-size:15px;line-height:1.5}
+.inspect-project{border:0;background:transparent;margin:2px 0;padding:5px;color:#f0eaf8}
+.inspect-project b{font-size:14px}
+.inspect-project small{font-size:12px}
+.tech-inspector .section-actions .bevel{font-size:13px;padding:5px 8px}
+@media(max-width:760px){
+  .window[data-name="Tech Stack"].maximized .tech-full{grid-template-columns:1fr;height:auto}
+  .window[data-name="Tech Stack"].maximized .content{overflow:visible}
+  .tech-list,.tech-inspector{overflow:visible}
+  .tech-compact .tech-icon{width:30px;height:30px}
+  .tech-compact button{min-height:58px;font-size:13px}
+}
+
+</style><style>
+/* brands.css */
+.brand-logo{width:1.35em;height:1.35em;object-fit:contain;display:inline-block;vertical-align:middle;flex:none}
+.brand-logo.brand-github{filter:invert(1)}
+.brand-logo.brand-pandas{background:#e8e3f0;padding:2px;border-radius:3px}
+.tech-icon.brand-logo{width:32px;height:32px}
+.tech-compact .tech-icon.brand-logo{width:clamp(22px,2.6vw,38px);height:clamp(22px,2.6vw,38px)}
+.tech-row .tech-icon.brand-logo{width:27px;height:27px}
+.inspect-name .tech-icon.brand-logo{width:38px;height:38px}
+.brand-badge{display:inline-flex;align-items:center;gap:4px}
+.case-tags .brand-badge,.gallery-tags .brand-badge{padding:3px 5px}
+.case-tags .brand-badge>span,.gallery-tags .brand-badge>span{border:0;background:none;padding:0;font:inherit}
+
+</style><style>
+/* boot.css */
+.boot-active{overflow:hidden!important}
+#boot-screen{
+  position:fixed;inset:0;z-index:200000;display:grid;place-items:center;
+  background:radial-gradient(ellipse at 50% 35%,#40375e 0%,#25233d 55%,#17182a 100%);
+  color:#f1eaf8;font-family:Arial,sans-serif;
+}
+#boot-screen[hidden]{display:none}
+#boot-screen:after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(to bottom,transparent 0 3px,#15132322 3px 4px);
+}
+.boot-panel{position:relative;z-index:1;width:min(460px,calc(100vw - 32px));padding:18px;background:#2d2c49;border:5px ridge #aaa5c1;box-shadow:5px 6px #17162a}
+.boot-brand{display:flex;align-items:center;gap:14px}
+.boot-monitor{width:65px;height:60px;flex:none;image-rendering:pixelated}
+.boot-brand h2{margin:0;font:800 clamp(22px,5vw,34px)/1.2 "Retro Desktop Pixel",monospace;color:#e6d9f5}
+.boot-brand p{margin:5px 0 0;color:#c8b9db;font-size:13px}
+.boot-log{margin:17px 0 10px;padding:9px;border:3px inset #77718d;background:#202038;color:#d4c3e5;font:12px/1.6 monospace;min-height:82px}
+.boot-progress{height:18px;border:3px inset #a8a1bc;background:#222139;padding:2px}
+.boot-progress i{display:block;height:100%;width:0;background:repeating-linear-gradient(to right,#b58cc9 0 9px,#71588f 9px 12px)}
+.boot-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:13px;color:#d1c7df}
+.boot-footer button{background:#bdbaca;color:#28243e;border:3px outset #ddd8e8;padding:5px 10px;font:14px Arial,sans-serif}
+@media(prefers-reduced-motion:reduce){#boot-screen:after{display:none}}
+
+</style><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png" sizes="128x128"></head><body><div id="wallpaper" aria-hidden="true"></div><div id="stars" aria-hidden="true"></div><main id="desktop"><nav id="icons" aria-label="Desktop applications"></nav><h1>Home</h1><div id="windows"></div></main><footer id="taskbar"><button id="start">▣ Home</button><div id="tasks"></div><button id="settings">⚙ Settings</button><time id="clock"></time></footer><script>
+// icons.js
+function pixelIcon(name){
+  if(name==='Resume')return '<img class="reference-icon" src="pdf-icon.svg" alt="" aria-hidden="true">';
+  return `<img class="reference-icon" src="task-${name}.png" alt="" aria-hidden="true">`;
+  const art={
+    Home:'<path fill="#24233b" d="M8 7h35v32h5v10H5V39h4z"/><path fill="#b6bdd0" d="M10 6h31v30H10zM7 39h36l3 7H5z"/><path fill="#515e7e" d="M13 9h25v23H13z"/><path fill="#193453" d="M16 12h19v16H16z"/><path fill="#76a8c6" d="M18 14h6v3h4v4h5v4h-9v-3h-4z"/><path fill="#68728c" d="M13 33h25v3H13zM12 41h24v2H12z"/>',
+    Projects:'<path fill="#29243c" d="M3 13h18l5 5h19v25H3z"/><path fill="#ae8148" d="M5 12h16l5 5h16v8H5z"/><path fill="#e2bd6c" d="M4 21h43l-5 20H6z"/><path fill="#f4d68b" d="M7 21h37v3H7z"/>',
+    Experience:'<path fill="#29233b" d="M4 18h12v-8h18v8h11v26H4z"/><path fill="#926440" d="M18 12h14v7h-3v-4H21v4h-3zM6 20h37v22H6z"/><path fill="#b58452" d="M6 20h37v11l-18 5-19-5z"/><path fill="#e1b66c" d="M21 29h8v7h-8z"/>',
+    Skills:'<path fill="#26283e" d="M9 9h32v32H9zM4 13h5v3H4zm0 8h5v3H4zm0 8h5v3H4zm37-16h5v3h-5zm0 8h5v3h-5zm0 8h5v3h-5zM13 4h3v5h-3zm9 0h3v5h-3zm9 0h3v5h-3zm-18 37h3v5h-3zm9 0h3v5h-3zm9 0h3v5h-3z"/><path fill="#76829c" d="M10 10h30v30H10z"/><path fill="#354460" d="M14 14h22v22H14z"/><path fill="#8b9fb5" d="M18 19h5v4h-5zm8-2h5v7h-5zm-8 11h13v3H18z"/>',
+    About:'<path fill="#27213a" d="M15 7h20v5h5v19h-5v5h8v5h4v6H3v-6h5v-5h9v-5h-6V13h4z"/><path fill="#b57c65" d="M16 16h19v14h-4v7H20v-7h-4z"/><path fill="#353047" d="M13 17v-6h5V7h14v3h5v8h-7v-5h-9v4z"/><path fill="#30283c" d="M18 20h4v3h-4zm10 0h4v3h-4z"/><path fill="#5885a4" d="M9 37h10l6 4 7-4h9v7H9z"/>',
+    Education:'<path fill="#282339" d="M1 18l24-12 24 12-24 12zM11 25l14 7 15-7v10l-15 7-14-7z"/><path fill="#46577b" d="M4 18l21-10 21 10-21 10zM13 27l12 6 13-6v7l-13 6-12-6z"/><path fill="#dfb46b" d="M25 18h16v3h-2v14h4v5h-6v-5h1V21H25z"/>',
+    Contact:'<path fill="#28243a" d="M2 12h46v29H2z"/><path fill="#bfc5d7" d="M4 14h42v25H4z"/><path fill="#e0dfeb" d="M5 15h40L25 29z"/><path fill="#77839e" d="M4 16l21 14 21-14v3L25 33 4 19z"/>'
+  };
+  return `<svg class="pixel-icon" viewBox="0 0 50 50" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true">${art[name]||art.Home}</svg>`;
+}
+
+</script><script>
+// explorer.js
+const explorerProjects=[
+  {
+    id:'dataflow',name:'DataFlow',subtitle:'Automated Sales Data Pipeline',
+    type:'Data analytics',stack:['Python','Pandas','SQL','SQLite','Streamlit','Plotly','Pytest'],
+    repo:'https://github.com/Suraj110905/DataFlow-Automated-Sales-Data-Pipeline',
+    problem:'Sales data can contain missing values, duplicates and inconsistent columns, making reporting difficult.',
+    solution:'A modular ETL pipeline validates eight required columns, cleans records and calculates revenue with Pandas before loading data into SQLite.',
+    features:['Seven SQL queries covering revenue, top products, categories, cities and monthly trends.','A Streamlit and Plotly dashboard with date, city and category filters.','Seven Pytest unit and integration tests.'],
+    art:'chart'
+  },
+  {
+    id:'voice',name:'Voice-Based Food Ordering Assistant',subtitle:'Conversational ordering application',
+    type:'Full stack',stack:['Python','FastAPI','React','MongoDB','Groq LLaMA 3.1'],
+    repo:'https://github.com/Suraj110905/Voice-Based-Food-Ordering-Assistant',
+    problem:'A food ordering interface needs to handle spoken requests alongside cart and account actions.',
+    solution:'A full stack application accepts voice input through the Web Speech API, processes keywords for cart actions and uses an LLM for conversational replies.',
+    features:['Personalized recommendations and combo suggestions.','Over 30 FastAPI REST endpoints for ordering, favorites, order history, wallet and login.','MongoDB storage and JWT based login.'],
+    art:'voice'
+  },
+  {
+    id:'whatsapp',name:'WhatsApp Chat Analyzer',subtitle:'Interactive chat analytics dashboard',
+    type:'Analytics',stack:['Python','Pandas','Streamlit','VADER','Plotly'],
+    repo:'https://github.com/Suraj110905/Projects-On-Python/tree/main/whatsapp-chat-analyzer',
+    problem:'Exported chat files are difficult to explore for patterns in conversation and participation.',
+    solution:'The application parses Android and iOS chat exports with regular expressions and converts them into structured Pandas DataFrames.',
+    features:['Sentiment analysis using VADER.','Response time, emoji and word frequency analysis.','Interactive dashboards showing group interaction patterns.'],
+    art:'chat'
+  }
+];
+const explorerHistory=['root'];
+let explorerIndex=0;
+function explorerPath(id){return 'C:\\Suraj\\Projects'+(id==='root'?'':'\\'+explorerProjects.find(p=>p.id===id).name)}
+function explorerFolder(){
+  return '<svg class="folder-art" viewBox="0 0 48 40" aria-hidden="true" shape-rendering="crispEdges"><path fill="#322b41" d="M2 8h17l4 4h21v23H2z"/><path fill="#a57a40" d="M4 10h14l4 4h19v17H4z"/><path fill="#302a3b" d="M2 17h45l-5 19H2z"/><path fill="#dfb762" d="M4 19h40l-4 15H4z"/><path fill="#f5d58a" d="M5 19h37v3H5z"/><path fill="#b78b45" d="M5 32h34v2H5z"/></svg>';
+}
+function explorerIllustration(p){
+  let art='';
+  if(p.art==='chart') art='<div class="mini-chart"><i style="height:32%"></i><i style="height:58%"></i><i style="height:44%"></i><i style="height:80%"></i><i style="height:68%"></i><i style="height:95%"></i></div>';
+  if(p.art==='voice') art='<div class="mini-voice"><span>♪</span><div>Voice request</div><div>Order placed ✓</div></div>';
+  if(p.art==='chat') art='<div class="mini-chat"><span>Message activity</span><div>▂ ▅ ▃ ▇ ▆ ▄</div><span>Sentiment trends</span></div>';
+  return `<div class="case-art ${p.art}" role="img" aria-label="Illustrative project preview"><div class="mini-title">▣ &nbsp;${p.name}</div>${art}</div><small class="art-caption">Illustrative preview</small>`;
+}
+function projectCover(p){
+  if(p.art==='chart')return `<svg viewBox="0 0 240 130" class="gallery-cover" aria-hidden="true"><rect width="240" height="130" fill="#292844"/><rect x="12" y="12" width="216" height="106" fill="#c3bfd5" stroke="#222239" stroke-width="3"/><rect x="16" y="16" width="208" height="15" fill="#6d5189"/><rect x="20" y="36" width="43" height="75" fill="#777291"/><g fill="#a49cbc"><rect x="25" y="42" width="30" height="4"/><rect x="25" y="52" width="24" height="4"/></g><g stroke="#928ca7" stroke-width="1"><path d="M72 54h143M72 71h143M72 88h143M72 105h143"/></g><g fill="#78509b"><rect x="78" y="82" width="15" height="23"/><rect x="101" y="68" width="15" height="37"/><rect x="124" y="74" width="15" height="31"/><rect x="147" y="53" width="15" height="52"/><rect x="170" y="61" width="15" height="44"/><rect x="193" y="40" width="15" height="65"/></g></svg>`;
+  if(p.art==='voice')return `<svg viewBox="0 0 240 130" class="gallery-cover" aria-hidden="true"><rect width="240" height="130" fill="#242842"/><g stroke="#4b5272" stroke-width="1"><path d="M0 30h240M0 55h240M0 80h240M0 105h240M30 0v130M65 0v130M100 0v130M135 0v130M170 0v130M205 0v130"/></g><circle cx="120" cy="64" r="42" fill="#38365e" stroke="#b891ce" stroke-width="3"/><rect x="110" y="31" width="20" height="44" rx="10" fill="#c09dd7"/><path d="M100 59v7a20 20 0 0040 0v-7M120 86v13m-13 0h26" fill="none" stroke="#e2c6eb" stroke-width="4"/><path d="M20 63h12l5-13 7 28 7-19 6 8h15m96-5h13l6-11 7 24 7-16 6 5h13" fill="none" stroke="#63bdcd" stroke-width="3"/></svg>`;
+  return `<svg viewBox="0 0 240 130" class="gallery-cover" aria-hidden="true"><rect width="240" height="130" fill="#302b49"/><rect x="15" y="12" width="210" height="106" fill="#c8c5d6" stroke="#24243c" stroke-width="3"/><rect x="19" y="16" width="202" height="14" fill="#58658b"/><g fill="#73638e"><rect x="25" y="38" width="72" height="12"/><rect x="112" y="54" width="94" height="12"/><rect x="25" y="70" width="65" height="12"/></g><path d="M26 105l23-12 21 5 24-9 25 7 23-15 23 8 21-12 23 4" fill="none" stroke="#79509b" stroke-width="3"/></svg>`;
+}
+function explorerMarkup(){
+  return '<div class="explorer"></div>';
+}
+function explorerRender(){
+  const root=document.querySelector('.window[data-name="Projects"] .explorer');
+  if(!root)return;
+  const id=explorerHistory[explorerIndex],p=explorerProjects.find(x=>x.id===id);
+  const body=p?`<article class="case-study">
+      <button class="explorer-back" data-explorer="root">← All projects</button>
+      <h2>${p.name}</h2><p class="case-subtitle">${p.subtitle}</p>
+      ${explorerIllustration(p)}
+      <h3>Problem</h3><p>${p.problem}</p><h3>Solution</h3><p>${p.solution}</p>
+      <h3>Features</h3><ul>${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+      <h3>Technology</h3><div class="case-tags">${p.stack.map(brandBadge).join('')}</div>
+      <a class="bevel repo-link" href="${p.repo}" target="_blank" rel="noopener noreferrer">↗ View GitHub repository</a>
+    </article>`:
+    `<div class="folder-heading">Project folders</div><div class="folder-grid">${explorerProjects.filter(x=>!explorerFilter||explorerFilter==='All'||x.type===explorerFilter).map(x=>
+      `<article class="gallery-card"><button class="cover-button" data-explorer="${x.id}" aria-label="Open ${x.name}">${projectCover(x)}</button><b>${x.name}</b><small>${x.subtitle}</small><div class="gallery-tags">${x.stack.slice(0,3).map(brandBadge).join('')}</div><div class="gallery-actions"><a href="${x.repo}" target="_blank" rel="noopener noreferrer">GitHub</a><button data-explorer="${x.id}">View →</button></div></article>`).join('')}</div>`;
+  root.innerHTML=`
+    <div class="explorer-toolbar">
+      <button data-explorer="back" ${explorerIndex===0?'disabled':''}>← Back</button>
+      <button data-explorer="forward" ${explorerIndex===explorerHistory.length-1?'disabled':''}>Forward →</button>
+      <button data-explorer="up" ${id==='root'?'disabled':''}>↑ Up</button>
+      <button data-explorer="refresh" aria-label="Refresh folder">↻</button>
+    </div>
+    <form class="explorer-address"><label for="folder-address">Address</label><input id="folder-address" value="${explorerPath(id)}" spellcheck="false"><button type="submit">Go</button></form>
+    <div class="explorer-main">
+      <aside class="explorer-nav"><b>Folders</b>
+        <button data-explorer="root">${explorerFolder()} Projects</button>
+        <div class="folder-tree">${explorerProjects.map(x=>`<button data-explorer="${x.id}" class="${id===x.id?'selected':''}">${x.name}</button>`).join('')}</div>
+        <b>Desktop</b><button data-open="Home">▣ Home</button><button data-open="Resume">▤ Resume</button>
+      </aside><div class="explorer-body">${body}</div>
+    </div>
+    ${p?'':`<div class="gallery-filters">${['All','Data analytics','Full stack','Analytics'].map(t=>`<button data-filter="${t}" class="${(explorerFilter||'All')===t?'chosen':''}">${t}</button>`).join('')}</div>`}
+    <div class="explorer-status">${p?'Project case study':'3 project folders'} <span>Retro Explorer</span></div>`;
+}
+let explorerFilter='All';
+function explorerNavigate(id){
+  if(id!=='root'&&!explorerProjects.some(p=>p.id===id))return;
+  if(explorerHistory[explorerIndex]!==id){
+    explorerHistory.splice(explorerIndex+1);
+    explorerHistory.push(id);explorerIndex++;
+  }
+  explorerRender();
+  if(innerWidth<=760)requestAnimationFrame(()=>window.scrollTo(0,0));
+}
+document.addEventListener('click',e=>{
+  const filter=e.target.closest('[data-filter]');
+  if(filter){explorerFilter=filter.dataset.filter;explorerRender();return}
+  const b=e.target.closest('[data-explorer]');if(!b)return;
+  const action=b.dataset.explorer;
+  if(action==='back')explorerIndex=Math.max(0,explorerIndex-1);
+  else if(action==='forward')explorerIndex=Math.min(explorerHistory.length-1,explorerIndex+1);
+  else if(action==='up')return explorerNavigate('root');
+  else if(action!=='refresh')return explorerNavigate(action);
+  explorerRender();
+});
+document.addEventListener('submit',e=>{
+  if(!e.target.matches('.explorer-address'))return;
+  e.preventDefault();
+  const value=e.target.querySelector('input').value.trim().replace(/[\\/]+$/,'').toLowerCase();
+  const match=['root',...explorerProjects.map(p=>p.id)].find(id=>explorerPath(id).toLowerCase()===value);
+  if(match)explorerNavigate(match);
+  else {const input=e.target.querySelector('input');input.setCustomValidity('Folder not found. Use a path shown in the folder tree.');input.reportValidity();input.oninput=()=>input.setCustomValidity('')}
+});
+
+</script><script>
+// sections.js
+const certificates=[
+  {title:'Advanced Python',issuer:'Ace Academy',focus:'Advanced Python programming and application development.',color:'#9675bc'},
+  {title:'Data Analytics',issuer:'Coursera',focus:'Data analysis and interpreting data to support decisions.',color:'#5b91b7',link:'https://www.coursera.org/user/603c63caa06326ff5bc31c18ff2dba35'},
+  {title:'GenAI Fundamentals & Prompt Engineering',issuer:'Sunstone',focus:'Foundations of generative AI and writing effective prompts.',color:'#b77d9f'}
+];
+function certificatePreview(cert){
+  return `<div class="certificate-preview" style="--cert-color:${cert.color}" aria-hidden="true">
+    <div class="cert-paper"><span class="cert-rule"></span><b>${cert.title}</b><small>${cert.issuer}</small><i>◆</i></div>
+  </div>`;
+}
+function sectionContent(name){
+  if(name.startsWith('Certification: ')){
+    const cert=certificates.find(c=>c.title===name.slice(15));
+    if(!cert)return null;
+    return `<div class="certificate-detail">
+      ${certificatePreview(cert)}
+      <div><p class="story-eyebrow">CERTIFICATION SUMMARY</p><h2>${cert.title}</h2>
+      <p class="cert-issuer">${cert.issuer}</p><h3>Focus areas</h3><p>${cert.focus}</p>
+      <div class="section-actions"><button class="bevel" data-open="Resume">View resume</button>
+      ${cert.link?`<a class="bevel" href="${cert.link}" target="_blank" rel="noopener noreferrer">Coursera profile ↗</a>`:''}
+      <button class="bevel" data-open="Experience">← Experience</button></div></div></div>`;
+  }
+  if(name==='Education'){
+    const records=[
+      ['B.Tech in Computer Science Engineering','SAGE University · Bhopal, MP · 2023 – 2027',9.16,10,'CGPA'],
+      ['Class XII · CBSE','AIWC Academy of Excellence · Jharkhand · 2023',62,100,'Score'],
+      ['Class X · CBSE','AIWC Academy of Excellence · Jharkhand · 2021',73.2,100,'Score']
+    ];
+    return `<div class="education-panel"><h2>Academic History &amp; Degrees</h2>
+      <div class="academic-timeline">${records.map(([title,school,score,max,label])=>`
+        <article class="academic-record"><h3>${title}</h3><p>${school}</p>
+        <div class="academic-score"><span>${label} ${score}${max===100?'%':' / '+max}</span>
+        <div class="score-track" role="progressbar" aria-label="${title} ${label}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${score}"><i style="width:${score/max*100}%"></i></div></div></article>`).join('')}</div>
+      <h3 class="focus-title">Focus Areas &amp; Badges</h3><div class="case-tags">
+      ${['Computer Science','OOP','DBMS','Data Analytics','Python','AI Fundamentals'].map(s=>`<span>${s}</span>`).join('')}</div>
+    </div>`;
+  }
+  if(name==='Experience')return `<div class="experience-layout"><div class="timeline">
+    <h2>Work Experience</h2><article><b>AI and Deep Learning Intern</b><small>UptoSkills · May 2025 – Aug 2025 · Remote</small>
+    <ul><li>Collaborated with engineering teams to integrate AI features into existing applications.</li><li>Automated data processing and reporting with Python scripts.</li><li>Improved chatbot backend logic and conversation flow.</li></ul></article>
+    <div class="section-actions"><button class="bevel" data-open="Resume">View Full Resume</button><a class="bevel" href="https://github.com/Suraj110905" target="_blank" rel="noopener noreferrer">GitHub Activity ↗</a></div>
+    </div><aside class="cert-panel cert-strip"><h3><img class="cert-heading-icon" src="certificate-icon.svg" alt=""> Certifications</h3>
+      <p class="cert-hint">Select a certification to enlarge its preview.</p><div class="cert-strip-items">
+      ${certificates.map(c=>`<button class="cert-card" data-open="Certification: ${c.title}" title="Enlarge ${c.title} preview">
+        <b>${c.title}</b>
+      </button>`).join('')}</div></aside></div>`;
+  if(name==='About')return `<div class="about-layout"><aside class="profile-panel">${avatar()}<h3>Profile</h3><p><b>Name</b> Suraj Kumar</p><p><b>Focus</b> Software, AI &amp; Data</p><p><b>Base</b> Jharkhand, India</p><p><b>Education</b> SAGE University</p></aside>
+    <div class="bio-panel story-bio"><p class="story-eyebrow">ABOUT ME</p><h2>Hi, I'm Suraj Kumar.</h2>
+    <p class="story-role">Software Developer · AI &amp; Data Enthusiast</p>
+    <p>I'm a Computer Science undergraduate at SAGE University, drawn to the point where software, data and practical problem solving meet. I like taking an idea from its first sketch to a working application people can use.</p>
+    <p>My projects have taken me from building an automated sales data pipeline to creating a voice based food ordering assistant. Along the way, I've worked with Python, FastAPI, React, SQL and tools for interactive data analysis.</p>
+    <p>During my AI and Deep Learning internship at UptoSkills, I collaborated with engineering teams, automated reporting with Python and improved chatbot backend logic. That experience sharpened my interest in building reliable, useful software with others.</p>
+    <p>I'm currently pursuing my B.Tech in Computer Science Engineering and looking to grow as a software developer through projects that solve real problems.</p>
+    <div class="section-actions"><button class="bevel" data-open="Projects">Explore my work →</button><button class="bevel" data-open="Resume">View resume →</button><button class="bevel" data-open="Contact">Get in touch →</button></div></div></div>`;
+  if(name==='Contact')return `<div class="dispatch-panel">
+    <div class="dispatch-header"><div><span>&gt;_</span> CONTACT SERVICE <em>[READY]</em></div>
+    <div><span>&gt;_</span> LOC: East Singhbhum, Jharkhand / Bhopal, MP</div>
+    <div><span>&gt;_</span> STATUS: <em>COMPOSER ONLINE</em></div></div>
+    <div class="dispatch-layout">
+      <aside class="dispatch-box"><h3>[ SOCIALS &amp; LINKS ]</h3>
+        <a class="social-card" href="https://github.com/Suraj110905" target="_blank" rel="noopener noreferrer">${brandLogo('GitHub')}<b>GitHub Profile ↗</b></a>
+        <a class="social-card" href="https://www.linkedin.com/in/suraj110905/" target="_blank" rel="noopener noreferrer">${brandLogo('LinkedIn')}<b>LinkedIn Profile ↗</b></a>
+        <button class="social-card" type="button" id="focus-message"><img class="mail-button-icon" src="mail-art.svg" alt=""><b>Write Message</b></button>
+        <button class="social-card" id="copy-email"><i class="social-symbol">▣</i><b>Copy Email</b></button>
+        <small id="copy-status" aria-live="polite"></small><div class="dispatch-mail-art" aria-hidden="true"><img src="mail-art.svg" alt=""></div>
+      </aside>
+      <section class="dispatch-box"><h3>[ DISPATCH MESSAGE ]</h3>
+        <form id="contact-form" action="https://formspree.io/f/mwlbywqg" method="post" onsubmit="sendContactMessage(event)">
+          <label>NAME: <input name="sender" required placeholder="Your Name"></label>
+          <label>EMAIL: <input name="email" type="email" required placeholder="your.email@example.com"></label>
+          <label>SUBJ: <input name="subject" required value="Portfolio Inquiry"></label>
+          <label class="message-label">MESSAGE BODY: <textarea name="message" rows="5" required placeholder="Hi Suraj, I checked out your portfolio and wanted to discuss…"></textarea></label>
+          <div class="dispatch-actions"><button class="bevel" type="submit" title="Send message (Ctrl+Enter)">⚡ Send Message</button><button class="bevel" type="reset">Clear</button></div>
+          <div class="contact-feedback" id="contact-feedback" role="status" hidden></div>
+        </form>
+      </section>
+    </div>
+    <div class="dispatch-status" id="dispatch-status" aria-live="polite">Dispatch: Formspree | Mode: Compose | Status: Ready</div>
+  </div>`;
+  return null;
+}
+async function sendContactMessage(e){
+  e.preventDefault();
+  const form=e.currentTarget||e.target,button=form.querySelector('[type="submit"]'),statusLine=$('#dispatch-status'),feedback=form.querySelector('#contact-feedback');
+  if(button.disabled)return;
+  const fields=new FormData(form),label=button.textContent;
+  feedback.hidden=true;
+  button.disabled=true;button.textContent='Sending…';
+  if(statusLine){statusLine.textContent='Dispatch: Formspree | Status: Sending…';statusLine.dataset.state='sending'}
+  try{
+    const response=await fetch(form.action,{
+      method:'POST',body:fields,headers:{Accept:'application/json'}
+    });
+    if(!response.ok)throw new Error('Submission failed');
+    form.reset();
+    if(statusLine){statusLine.textContent='Message sent successfully. Thank you!';statusLine.dataset.state='success'}
+    feedback.hidden=false;feedback.dataset.state='success';feedback.textContent='✓ Message sent successfully. Thank you for reaching out!';
+  }catch{
+    if(statusLine){statusLine.textContent='Message could not be sent. Please try again.';statusLine.dataset.state='error'}
+    feedback.hidden=false;feedback.dataset.state='error';feedback.textContent='Message could not be sent. Please try again.';
+  }finally{
+    button.disabled=false;button.textContent=label;
+  }
+}
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey&&e.key==='Enter'&&e.target.closest('#contact-form')){
+    e.preventDefault();e.target.closest('#contact-form').requestSubmit();
+  }
+});
+document.addEventListener('click',async e=>{
+  if(e.target.closest('#focus-message')){
+    const form=$('#contact-form');form?.querySelector('[name="sender"]')?.focus();return;
+  }
+  if(!e.target.closest('#copy-email'))return;
+  try{await navigator.clipboard.writeText('suraj110905@gmail.com');$('#copy-status').textContent='Email copied'}
+  catch{$('#copy-status').textContent='Copy unavailable. Use Email Me.'}
+});
+
+</script><script>
+// tech-stack.js
+const techDetails=[
+  ['Python','#f0ca62','Core language for ETL pipelines, data processing, AI features and tests.',['dataflow','voice','whatsapp']],
+  ['FastAPI','#61d6b7','Used to build REST endpoints for the voice ordering assistant.',['voice']],
+  ['React','#78d6ed','Used for the interactive interface of the food ordering application.',['voice']],
+  ['SQL','#9db8df','Used for sales queries covering revenue, products, cities and trends.',['dataflow']],
+  ['Pandas','#c6a5e8','Used to clean sales records and structure exported chat messages.',['dataflow','whatsapp']],
+  ['Streamlit','#f18c98','Used to present interactive sales and chat analytics dashboards.',['dataflow','whatsapp']],
+  ['MySQL','#8fc7dc','Listed among the database technologies in Suraj’s resume. ',[]],
+  ['MongoDB','#83c886','Stores application data for the voice ordering assistant.',['voice']],
+  ['Plotly','#9db5f3','Used to visualize sales trends and chat activity.',['dataflow','whatsapp']],
+  ['SQLite','#86c8df','Used to store validated sales data for SQL analysis.',['dataflow']],
+  ['Pytest','#8fd1bc','Used for unit and integration tests of the sales pipeline.',['dataflow']]
+];
+let selectedTech='Python';
+function techIcon(name){return brandLogo(name,"tech-icon")}
+function techMarkup(){
+  return `<div class="tech-stack">
+    <p class="tech-caption">Technologies &amp; tools I specialize in:</p>
+    <div class="tech-compact">${techDetails.slice(0,8).map(([name])=>`<button data-tech="${name}" title="Inspect ${name}" aria-label="Inspect ${name}">${techIcon(name)}<span>${name}</span></button>`).join('')}</div>
+    <div class="tech-full"></div>
+  </div>`;
+}
+function renderTechInspector(){
+  const root=document.querySelector('.window[data-name="Tech Stack"] .tech-full');if(!root)return;
+  const [name,color,usage,ids]=techDetails.find(t=>t[0]===selectedTech);
+  const related=ids.map(id=>explorerProjects.find(p=>p.id===id)).filter(Boolean);
+  root.innerHTML=`<div class="tech-list"><h3>Technology Stack</h3>
+    ${techDetails.map(([n,c,,p])=>`<button class="tech-row ${n===name?'selected':''}" data-tech="${n}" aria-pressed="${n===name}">${techIcon(n)}<b>${n}</b><i class="tech-meter" aria-hidden="true" style="--coverage:${p.length/3*100}%"></i><small>${p.length} project${p.length===1?'':'s'}</small></button>`).join('')}</div>
+    <section class="tech-inspector"><h3>Inspector: ${name}</h3><div class="inspect-name">${techIcon(name)}<b>${name}</b></div>
+    <h4>Role usage</h4><p>${usage}</p><h4>Linked projects</h4>
+    ${related.length?related.map(p=>`<button class="inspect-project" data-open="Project: ${p.name}">📁 <span><b>${p.name}</b><small>${p.subtitle}</small></span></button>`).join(''):'<p class="tech-empty">No linked project in the current portfolio.</p>'}
+    <div class="section-actions"><button class="bevel" data-open="Projects">View Projects</button>
+    ${related[0]?`<a class="bevel" href="${related[0].repo}" target="_blank" rel="noopener noreferrer">Browse Code ↗</a>`:''}</div></section>`;
+}
+let techTitleStart=null;
+document.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.window[data-name="Tech Stack"] .title')&&!e.target.closest('button'))
+    techTitleStart={x:e.clientX,y:e.clientY};
+  else techTitleStart=null;
+});
+document.addEventListener('click',e=>{
+  const w=e.target.closest('.window[data-name="Tech Stack"]');
+  const b=e.target.closest('[data-tech]');
+  const compactArea=e.target.closest('.content');
+  if(w&&!w.classList.contains('maximized')&&techTitleStart&&!e.target.closest('button')&&
+     e.target.closest('.title')&&Math.hypot(e.clientX-techTitleStart.x,e.clientY-techTitleStart.y)<5){
+    w.classList.add('maximized');renderTechInspector();return;
+  }
+  if(!b&&!(w&&compactArea&&!w.classList.contains('maximized')))return;
+  if(b)selectedTech=b.dataset.tech;
+  if(w&&!w.classList.contains('maximized'))w.classList.add('maximized');
+  renderTechInspector();
+});
+
+
+</script><script>
+// brands.js
+const brandAssets={
+  python:'python',fastapi:'fastapi',react:'react',mysql:'mysql',mongodb:'mongodb',
+  pandas:'pandas',streamlit:'streamlit',plotly:'plotly',sqlite:'sqlite',pytest:'pytest',linkedin:'linkedin',
+  java:'java',numpy:'numpy',git:'git',github:'github',postgresql:'postgresql',
+  typescript:'typescript','node.js':'nodejs','next.js':'nextjs','tailwind':'tailwindcss',
+  'tailwind css':'tailwindcss',sql:'sql'
+};
+function brandKey(name){return brandAssets[name.toLowerCase()]||''}
+function brandLogo(name,extraClass=''){
+  const key=brandKey(name);if(!key)return '';
+  return `<img class="brand-logo brand-${key} ${extraClass}" src="brands/${key}.svg" alt="" aria-hidden="true">`;
+}
+function brandBadge(name){
+  return `<span class="brand-badge">${brandLogo(name)}<span>${name}</span></span>`;
+}
+
+</script><script>
+// app.js
+const $ = s => document.querySelector(s);
+const apps = [
+  ['Home','▣'],['Projects','📁'],['Experience','💼'],['Resume','PDF'],['About','👤'],['Education','🎓'],['Contact','✉']
+];
+const projects = [
+  ['DataFlow','Automated sales data pipeline','Data analytics'],
+  ['Voice-Based Food Ordering Assistant','Voice enabled ordering application','Full stack'],
+  ['WhatsApp Chat Analyzer','Interactive chat analytics dashboard','Analytics']
+];
+const skills = ['Python','Java','SQL','FastAPI','React','Pandas','NumPy','Streamlit','Plotly','Git'];
+const skillMarks = {'React':'⚛','Python':'🐍','Java':'J','SQL':'▤','FastAPI':'ϟ','Pandas':'▥','NumPy':'▦','Streamlit':'▰','Plotly':'▥','Git':'◆'};
+const skillColors = {'React':'#69d5e9','Python':'#e4c66b','Java':'#ef9978','SQL':'#81b5ce','FastAPI':'#62d4b1','Pandas':'#bda4e8','NumPy':'#70c9ef','Streamlit':'#f47c89','Plotly':'#95b3ef','Git':'#ee7656'};
+const positions = {
+  Introduction:[13.4,22.1,40], 'Tech Stack':[61,7.5,32], 'Featured Projects':[56,52.3,37.5],
+  Projects:[14,22,77], Experience:[14,22,75],
+  About:[14,22,73], Contact:[14,22,70], Settings:[22,18,43]
+};
+positions.Education=[14,22,73];
+positions.Resume=[17,8,66];
+const projectDetails={
+  'DataFlow':['Python, Pandas, SQL, SQLite, Streamlit, Plotly, Pytest','Built an ETL pipeline that validates eight required columns, removes duplicates and handles invalid values.','Loaded data into SQLite and wrote seven SQL queries for revenue, products, categories, cities and monthly trends.','Created a filterable dashboard and wrote seven Pytest unit and integration tests.'],
+  'Voice-Based Food Ordering Assistant':['Python, FastAPI, React, MongoDB, Groq LLaMA 3.1','Built voice input and keyword based order processing for cart actions.','Integrated conversational replies and personalized recommendations.','Created over 30 REST endpoints for ordering, favorites, order history, wallet and login.'],
+  'WhatsApp Chat Analyzer':['Python, Pandas, Streamlit, VADER, Plotly','Parsed Android and iOS chat exports into structured Pandas DataFrames.','Built dashboards for sentiment, response times, emojis, word frequency and group interactions.']
+};
+const windows = new Map();
+let z = 5, active = '';
+function avatar(){ return '<img class="avatar" src="portrait.png" alt="Illustrated portrait">'; }
+function content(name){
+  const section=sectionContent(name);if(section!==null)return section;
+  if(name==='Projects') return explorerMarkup();
+  if(name==='Introduction') return `${avatar()}<p class="intro-kicker">SOFTWARE · AI · DATA</p>
+    <div class="intro-story"><h2>Hi, I'm Suraj Kumar.</h2>
+    <p>I'm a Computer Science undergraduate who turns ideas into practical software, AI tools and data experiences.</p>
+    <p>From voice powered applications to automated data pipelines, I enjoy building solutions that make complex tasks feel simple.</p></div>
+    <button class="bevel" data-open="Projects">Explore my projects →</button> <button class="bevel" data-open="About">My story →</button>`;
+  if(name==='Tech Stack') return techMarkup();
+  if(name==='Featured Projects'||name==='Projects') return projects.map(([title,desc,date])=>`<button class="project" data-open="Project: ${title}"><b>${title}</b><small>${desc}</small><span class="project-side">${date}<span class="view">View →</span></span></button>`).join('');
+  if(name.startsWith('Project: ')){
+    const p=projects.find(p=>p[0]===name.slice(9));
+    const details=projectDetails[p[0]];
+    return `<h2>${p[0]}</h2><p class="muted">${details[0]}</p><ul>${details.slice(1).map(d=>`<li>${d}</li>`).join('')}</ul><button class="bevel" data-open="Projects">← All projects</button>`;
+  }
+  if(name.startsWith('Skill: ')) return `<h2>${name.slice(7)}</h2><p>Explore how this technology fits into my development work.</p><button class="bevel" data-open="Tech Stack">← Tech Stack</button>`;
+  if(name==='About') return `${avatar()}<h2>Suraj Kumar</h2><p>Computer Science undergraduate at SAGE University with a CGPA of 9.16/10. I work with Python, Java, SQL and FastAPI on software and data projects.</p><p>My experience includes an AI internship and collaborative development. I won a prompt engineering competition and trained over 150 students in GitHub.</p><button class="bevel" data-open="Resume">View resume →</button> <button class="bevel" data-open="Contact">Contact</button>`;
+  if(name==='Experience') return '<h2>AI and Deep Learning Intern</h2><p class="muted">UptoSkills · May 2025 – Aug 2025 · Remote</p><ul><li>Collaborated with engineering teams to integrate AI features into existing applications.</li><li>Automated data processing and reporting with Python scripts.</li><li>Debugged and improved chatbot backend logic and conversation flow.</li></ul>';
+  if(name==='Education') return '<h2>SAGE University</h2><p>B.Tech in Computer Science Engineering</p><p class="muted">Bhopal, MP · 2023 – 2027 · CGPA 9.16/10</p><h3>AIWC Academy of Excellence</h3><p>Class XII · CBSE · 62% · 2023</p><p>Class X · CBSE · 73.2% · 2021</p>';
+  if(name==='Resume') return '<div class="resume-actions"><a class="bevel" href="Suraj-Kumar-Resume.pdf" target="_blank" rel="noopener">Open PDF ↗</a><a class="bevel" href="Suraj-Kumar-Resume.pdf" download>Download PDF ↓</a></div><object class="resume-viewer" data="Suraj-Kumar-Resume.pdf#toolbar=0" type="application/pdf"><p>Use Open PDF to view the resume.</p></object>';
+  if(name==='Settings') return '<p>Choose a desktop palette</p><div class="chips"><button class="chip" data-theme="purple">Purple</button><button class="chip" data-theme="blue">Blue</button><button class="chip" data-theme="green">Green</button></div><p><button class="bevel" id="reset">Reset desktop</button></p>';
+  return '';
+}
+function desktopView(name){
+  const overview=['Introduction','Tech Stack','Featured Projects','Home'].includes(name);
+  const desktop=$('#desktop'),heading=desktop.querySelector('h1');
+  desktop.classList.toggle('app-view',!overview);
+  heading.textContent=overview?'Home':name.startsWith('Certification: ')?'Certifications':name.startsWith('Skill: ')?'Skills':name;
+  heading.classList.toggle('app-heading',!overview);
+  windows.forEach((w,n)=>w.classList.toggle('active-window',n===name));
+}
+function revealNext(){
+  const next=[...windows.entries()].filter(([,w])=>!w.hidden).sort((a,b)=>Number(b[1].style.zIndex)-Number(a[1].style.zIndex))[0];
+  if(next)focus(next[0]);else desktopView('Home');
+}
+function focus(name,navigate=false){
+  const w=windows.get(name); if(!w)return;
+  w.hidden=false; w.style.zIndex=++z; active=name;
+  windows.forEach(el=>el.classList.remove('mobile-active'));
+  w.classList.add('mobile-active'); desktopView(name);renderTasks();
+  if(navigate&&innerWidth<=760)requestAnimationFrame(()=>window.scrollTo(0,0));
+}
+function open(name){
+  if(name==='Home'){home();return}
+  if(name.startsWith('Project: ')){
+    const project=explorerProjects.find(p=>p.name===name.slice(9));
+    if(project){open('Projects');explorerNavigate(project.id)}
+    return;
+  }
+  if(windows.has(name)){focus(name,true);return}
+  const [x,y,width]=positions[name]||(name.startsWith('Certification: ')?[14,12,73]:[23,18,49]);
+  const w=document.createElement('section'); w.className='window';w.dataset.name=name;
+  w.style.cssText=`left:${x}%;top:${y}%;width:${width}%`;
+  if(innerWidth<=760){w.style.left='4%';w.style.top='35%'}
+  w.setAttribute('aria-label',name);
+  w.innerHTML=`<div class="title"><span></span><div class="controls"><button aria-label="Minimize" data-action="min">−</button><button aria-label="Maximize or restore" data-action="max">□</button><button aria-label="Close" data-action="close">×</button></div></div><div class="content"></div>`;
+  w.querySelector('.title span').textContent=name==='Projects'?'Projects - Portfolio':name==='Contact'?'Contact - New Message':name;
+  w.querySelector('.content').innerHTML=content(name);
+  $('#windows').append(w); windows.set(name,w);
+  if(name==='Projects')explorerRender();
+  if(name==='Tech Stack')renderTechInspector();
+  w.addEventListener('pointerdown',()=>focus(name));
+  w.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{
+    if(b.dataset.action==='min'){w.hidden=true;revealNext();renderTasks()}
+    if(b.dataset.action==='max'){w.classList.toggle('maximized');focus(name)}
+    if(b.dataset.action==='close'){w.remove();windows.delete(name);renderTasks();if(!windows.size)home();else revealNext()}
+  });
+  const title=w.querySelector('.title');
+  title.addEventListener('pointerdown',e=>{
+    if(innerWidth<=760||e.target.closest('button')||w.classList.contains('maximized')||e.button!==0)return;
+    const desk=$('#desktop').getBoundingClientRect(), rect=w.getBoundingClientRect();
+    const dx=e.clientX-rect.left,dy=e.clientY-rect.top;
+    title.setPointerCapture(e.pointerId);
+    title.onpointermove=m=>{
+      w.style.left=Math.max(0,Math.min(desk.width-rect.width,m.clientX-desk.left-dx))+'px';
+      w.style.top=Math.max(0,Math.min(desk.height-rect.height,m.clientY-desk.top-dy))+'px';
+    };
+    title.onpointerup=title.onpointercancel=()=>{title.onpointermove=null};
+  });
+  focus(name,true);
+}
+function renderTasks(){
+  const tasks=$('#tasks');tasks.replaceChildren();
+  windows.forEach((w,name)=>{
+    const b=document.createElement('button');
+    const iconName=name==='Featured Projects'?'Projects':name==='Introduction'?'About':name==='Tech Stack'?'Skills':apps.some(a=>a[0]===name)?name:'Projects';
+    const icon=document.createElement('img');
+    icon.src=name==='Resume'?'pdf-icon.svg':'task-'+iconName+'.png';icon.alt='';icon.className='task-icon';
+    const label=document.createElement('span');label.textContent=name;
+    b.append(icon,label);
+    b.classList.toggle('task-minimized',w.hidden);
+    b.onclick=()=>focus(name,true);tasks.append(b);
+  });
+}
+function home(){
+  windows.forEach(w=>w.remove());windows.clear();
+  ['Introduction','Tech Stack','Featured Projects'].forEach(open);
+  focus('Introduction');
+}
+$('#icons').innerHTML=apps.map(([name])=>`<button class="icon" data-open="${name}">${pixelIcon(name)}<span>${name}</span></button>`).join('');
+$('#icons').insertAdjacentHTML('beforeend','<span class="hits">1,248 hits</span>');
+let starSeed=71;
+function starRandom(){starSeed=(starSeed*16807)%2147483647;return (starSeed-1)/2147483646}
+for(let i=0;i<85;i++){
+  const star=document.createElement('i');
+  const sparkle=i%9===0;
+  star.className='star'+(sparkle?' sparkle':'');
+  star.style.cssText=`left:${starRandom()*100}%;top:${starRandom()*43}%;--size:${sparkle?8:2+Math.floor(starRandom()*2)}px;--duration:${1.4+starRandom()*3.8}s;--delay:-${starRandom()*6}s`;
+  $('#stars').append(star);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.open)open(b.dataset.open);
+  if(b.dataset.theme){document.documentElement.dataset.theme=b.dataset.theme;localStorage.setItem('theme',b.dataset.theme)}
+  if(b.id==='reset')home();
+});
+const startMenu=document.createElement('div');
+startMenu.id='start-menu';startMenu.hidden=true;
+startMenu.innerHTML=['Home','Projects','Experience','Resume','About','Education','Contact','Settings'].map(n=>`<button data-open="${n}">${n}</button>`).join('');
+document.body.append(startMenu);
+$('#start').innerHTML='<span class="start-mark" aria-hidden="true"></span> Start';
+$('#start').onclick=()=>{startMenu.hidden=!startMenu.hidden};
+startMenu.addEventListener('click',()=>{startMenu.hidden=true});
+document.addEventListener('pointerdown',e=>{if(!startMenu.contains(e.target)&&!$('#start').contains(e.target))startMenu.hidden=true});
+$('#settings').onclick=()=>open('Settings');
+// Desktop system tray
+const tray=document.createElement('div');tray.className='system-tray';
+tray.innerHTML=`
+  <button class="tray-button" id="volume-button" aria-label="Volume controls" aria-expanded="false" title="Volume">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#22243a" d="M2 9h5l6-5v16l-6-5H2z"/><path fill="#d8d8e4" d="M3 10h5l4-4v12l-4-4H3z"/><path class="sound-waves" fill="none" stroke="#30344b" stroke-width="2" d="M15 8q5 4 0 8m3-11q8 7 0 14"/><path class="mute-cross" stroke="#a23945" stroke-width="2.5" d="m16 9 6 6m0-6-6 6" hidden/></svg>
+  </button>
+  <button class="tray-button" id="desktop-button" aria-label="Show or restore desktop windows" title="Show Desktop">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#30334a" d="M2 4h16v13H2zm4 4h16v13H6z"/><path fill="#b7bfd1" d="M3 5h14v10H3zm4 4h14v10H7z"/><path fill="#537e9a" d="M8 11h12v7H8z"/></svg>
+  </button>`;
+$('#clock').before(tray);tray.append($('#clock'));
+$('#settings').remove();
+const volumePanel=document.createElement('div');volumePanel.id='volume-panel';volumePanel.className='tray-popup';volumePanel.hidden=true;
+volumePanel.innerHTML='<strong>Volume Control</strong><label for="volume-range">Volume</label><input id="volume-range" type="range" min="0" max="100"><label class="mute-label"><input id="mute-toggle" type="checkbox"> Mute</label><button class="bevel" id="sound-preview">Play sound</button>';
+document.body.append(volumePanel);
+let volume=Number(localStorage.getItem('volume')??60),muted=localStorage.getItem('muted')==='true';
+function updateVolume(){
+  $('#volume-range').value=volume;$('#mute-toggle').checked=muted;
+  $('.sound-waves').style.display=muted||volume===0?'none':'';
+  $('.mute-cross').style.display=muted||volume===0?'':'none';
+  $('#volume-button').title=muted||volume===0?'Volume muted':'Volume '+volume+'%';
+  localStorage.setItem('volume',String(volume));localStorage.setItem('muted',String(muted));
+}
+$('#volume-range').oninput=e=>{volume=Number(e.target.value);muted=false;updateVolume()};
+$('#mute-toggle').onchange=e=>{muted=e.target.checked;updateVolume()};
+$('#sound-preview').onclick=()=>{
+  if(muted||!volume)return;
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return;
+  const audio=new AudioContextClass(),gain=audio.createGain();
+  gain.connect(audio.destination);
+  const now=audio.currentTime;
+  gain.gain.setValueAtTime(0,now);
+  gain.gain.linearRampToValueAtTime(volume/100*.12,now+.025);
+  gain.gain.exponentialRampToValueAtTime(.001,now+.24);
+  const tone=audio.createOscillator();tone.type='sine';
+  tone.frequency.setValueAtTime(660,now);tone.frequency.setValueAtTime(880,now+.10);
+  tone.connect(gain);tone.start(now);tone.stop(now+.25);tone.onended=()=>audio.close();
+};
+$('#volume-button').onclick=()=>{
+  volumePanel.hidden=!volumePanel.hidden;
+  $('#volume-button').setAttribute('aria-expanded',String(!volumePanel.hidden));
+  datePanel.hidden=true;
+};
+const datePanel=document.createElement('div');datePanel.className='tray-popup';datePanel.id='date-panel';datePanel.hidden=true;
+document.body.append(datePanel);
+$('#clock').tabIndex=0;$('#clock').setAttribute('role','button');$('#clock').title='Show date';
+function toggleDate(){
+  datePanel.textContent=new Date().toLocaleDateString([], {weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  datePanel.hidden=!datePanel.hidden;volumePanel.hidden=true;$('#volume-button').setAttribute('aria-expanded','false');
+}
+$('#clock').onclick=toggleDate;
+$('#clock').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleDate()}};
+let desktopSnapshot=null;
+$('#desktop-button').onclick=()=>{
+  if(desktopSnapshot){
+    desktopSnapshot.forEach((wasHidden,w)=>{if(w.isConnected)w.hidden=wasHidden});
+    desktopSnapshot=null;
+  }else{
+    desktopSnapshot=new Map();
+    windows.forEach(w=>{desktopSnapshot.set(w,w.hidden);w.hidden=true});
+  }
+  renderTasks();
+};
+document.addEventListener('pointerdown',e=>{
+  if(!volumePanel.contains(e.target)&&!$('#volume-button').contains(e.target)){
+    volumePanel.hidden=true;$('#volume-button').setAttribute('aria-expanded','false');
+  }
+  if(!datePanel.contains(e.target)&&!$('#clock').contains(e.target))datePanel.hidden=true;
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){volumePanel.hidden=true;datePanel.hidden=true;$('#volume-button').setAttribute('aria-expanded','false')}
+});
+updateVolume();
+document.documentElement.dataset.theme=localStorage.getItem('theme')||'purple';
+function clock(){const d=new Date();$('#clock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});}
+clock();setInterval(clock,1000);
+home();
+if(innerWidth<=760)focus('Introduction');
+
+
+</script><script>
+// assistant.js
+const helper=document.createElement('aside');
+helper.className='desktop-helper';helper.setAttribute('aria-label','Clippy portfolio guide');
+helper.innerHTML=`
+  <div class="helper-bubble" id="helper-bubble">
+    <header class="helper-header"><b>Clippy</b><button class="helper-close" aria-label="Close Clippy">×</button></header>
+    <div class="helper-inner">
+      <p class="helper-greeting">Hi, I'm Clippy! I can help you explore Suraj's projects, experience, skills and education. Ask me a question or pick one below.</p>
+      <div class="helper-conversation" aria-live="polite" aria-label="Conversation"></div>
+      <div class="helper-links"></div>
+      <form class="helper-form"><input aria-label="Ask Clippy about Suraj" placeholder="Ask Clippy about Suraj" maxlength="250" required><button type="submit">Ask</button></form>
+    </div>
+  </div>
+  <button class="helper-character" aria-label="Open Clippy" aria-controls="helper-bubble" aria-expanded="true"><img src="assistant.svg" alt=""></button>`;
+document.body.append(helper);
+const helperBubble=helper.querySelector('.helper-bubble');
+const helperButton=helper.querySelector('.helper-character');
+const conversation=helper.querySelector('.helper-conversation');
+const suggestions=[
+  ['What experience does Suraj have?','experience'],
+  ['What projects has he built?','projects'],
+  ['What skills does he use?','skills'],
+  ['Tell me about his education','education'],
+  ['How can I contact Suraj?','contact']
+];
+const replies={
+  experience:{text:'Suraj worked as an AI and Deep Learning Intern at UptoSkills from May to August 2025. He collaborated on AI features, automated reporting with Python and improved chatbot backend logic.',open:'Experience'},
+  projects:{text:'Suraj built DataFlow, an automated sales data pipeline; a voice based food ordering assistant using FastAPI and React; and WhatsApp Chat Analyzer, a dashboard for exploring chat activity. Open Projects for the case studies.',open:'Projects'},
+  skills:{text:'His toolkit includes Python, Java, SQL, FastAPI, React, Pandas, NumPy, Streamlit and Plotly. He also works with SQLite, MySQL, MongoDB, Git and Pytest.',open:'Tech Stack'},
+  education:{text:'Suraj is pursuing a B.Tech in Computer Science Engineering at SAGE University, Bhopal, from 2023 to 2027. His CGPA is 9.16 out of 10.',open:'Education'},
+  contact:{text:'You can reach Suraj at suraj110905@gmail.com. The Contact window also includes his LinkedIn and GitHub profiles.',open:'Contact'},
+  resume:{text:'His resume is available as a PDF. Open the Resume window to view it or download a copy.',open:'Resume'},
+  dataflow:{text:'DataFlow validates eight required columns, cleans sales records with Pandas and loads them into SQLite. Its Streamlit and Plotly dashboard includes filters, and the project has seven Pytest tests.',open:'Projects'},
+  voice:{text:'The Voice-Based Food Ordering Assistant combines Web Speech input, React, FastAPI and MongoDB. It supports conversational recommendations and over 30 REST endpoints for ordering and account features.',open:'Projects'},
+  whatsapp:{text:'WhatsApp Chat Analyzer parses Android and iOS chat exports into Pandas DataFrames. It uses VADER and Plotly to explore sentiment, response times, word frequency and group activity.',open:'Projects'},
+  achievements:{text:'Suraj has certifications in Advanced Python, Data Analytics and GenAI fundamentals and prompt engineering. His resume also lists a prompt battle win and GitHub training for over 150 students.',open:'Resume'},
+  fallback:{text:'I can answer questions about Suraj’s experience, projects, skills, education, resume and contact details. Try one of those topics or use the buttons below.'}
+};
+function showHelper(show){
+  helperBubble.hidden=!show;helperButton.setAttribute('aria-expanded',String(show));
+  if(!show)sessionStorage.setItem('helper-dismissed','true');
+}
+function identifyQuestion(question){
+  const q=question.toLowerCase();
+  if(/dataflow|data flow|sales|etl/.test(q))return 'dataflow';
+  if(/voice|food|ordering/.test(q))return 'voice';
+  if(/whatsapp|chat analyzer|chat analysis/.test(q))return 'whatsapp';
+  if(/resume|cv\b/.test(q))return 'resume';
+  if(/contact|email|linkedin|reach|chat with|hire/.test(q))return 'contact';
+  if(/experience|intern|work history|years/.test(q))return 'experience';
+  if(/education|degree|college|university|cgpa|school/.test(q))return 'education';
+  if(/skill|language|technology|tech stack|tools/.test(q))return 'skills';
+  if(/achievement|certif|award|competition/.test(q))return 'achievements';
+  if(/project|built|portfolio|work/.test(q))return 'projects';
+  return 'fallback';
+}
+function askClippy(question,key=identifyQuestion(question)){
+  const answer=replies[key]||replies.fallback;
+  conversation.replaceChildren();
+  const asked=document.createElement('p');asked.className='helper-question';asked.textContent=question;
+  const response=document.createElement('p');response.className='helper-answer';response.textContent=answer.text;
+  conversation.append(asked,response);
+  if(answer.open){
+    const link=document.createElement('button');link.textContent='Open '+answer.open+' →';link.dataset.open=answer.open;
+    link.onclick=()=>showHelper(false);conversation.append(link);
+  }
+}
+const links=helper.querySelector('.helper-links');
+suggestions.forEach(([label,key])=>{
+  const b=document.createElement('button');b.textContent=label;
+  b.onclick=()=>askClippy(label,key);links.append(b);
+});
+helper.querySelector('.helper-form').onsubmit=e=>{
+  e.preventDefault();const input=e.currentTarget.querySelector('input');
+  if(input.value.trim()){askClippy(input.value.trim());input.value=''}
+};
+if(sessionStorage.getItem('helper-dismissed')==='true')showHelper(false);
+if(matchMedia('(max-width:760px)').matches)showHelper(false);
+helperButton.onclick=()=>showHelper(helperBubble.hidden);
+helper.querySelector('.helper-close').onclick=()=>showHelper(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!helperBubble.hidden)showHelper(false)});
+
+</script><script>
+// boot.js
+const boot=document.createElement('div');
+boot.id='boot-screen';boot.setAttribute('role','dialog');boot.setAttribute('aria-modal','true');boot.setAttribute('aria-label','Portfolio startup');
+boot.innerHTML=`<div class="boot-panel">
+  <div class="boot-brand">
+    <svg class="boot-monitor" viewBox="0 0 64 60" aria-hidden="true" shape-rendering="crispEdges">
+      <path fill="#17172b" d="M8 3h44l6 6v34H7zM4 45h52l5 9v4H2v-8z"/>
+      <path fill="#bfc0d2" d="M9 5h42l4 4v31H9zM6 47h48l4 6H4z"/>
+      <path fill="#626780" d="M13 9h36v26H13zM6 54h50v3H6z"/>
+      <path fill="#39385f" d="M16 12h30v20H16z"/>
+      <path fill="#b48fc8" d="M19 16h15v3H19zm0 6h22v3H19zm0 5h10v2H19z"/>
+      <path fill="#74768e" d="M14 48h29v2H14z"/><path fill="#80be91" d="M47 36h4v2h-4z"/>
+    </svg>
+    <div><h2>Suraj's Desktop</h2><p>Retro Portfolio System</p></div>
+  </div>
+  <div class="boot-log" aria-live="off"></div>
+  <div class="boot-progress" role="progressbar" aria-label="Starting desktop" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+  <div class="boot-footer"><span class="boot-status">Starting…</span><button type="button">Skip startup</button></div>
+</div>`;
+document.body.append(boot);
+document.body.classList.add('boot-active');
+const bootTargets=[document.querySelector('#desktop'),document.querySelector('#taskbar'),document.querySelector('.desktop-helper')].filter(Boolean);
+bootTargets.forEach(el=>el.inert=true);
+const bootLog=boot.querySelector('.boot-log'),bar=boot.querySelector('.boot-progress'),fill=bar.querySelector('i'),bootStatus=boot.querySelector('.boot-status'),enter=boot.querySelector('button');
+const messages=['Initializing desktop shell…','Loading portfolio applications…','Preparing window manager…','Welcome, visitor. Desktop ready.'];
+let finished=false,loaded=document.readyState==='complete',timer,auto;
+window.addEventListener('load',()=>{loaded=true},{once:true});
+function closeBoot(){
+  if(finished)return;finished=true;clearInterval(timer);clearTimeout(auto);
+  boot.remove();document.body.classList.remove('boot-active');
+  bootTargets.forEach(el=>el.inert=false);
+  document.removeEventListener('keydown',bootKeys);
+}
+function bootKeys(e){if(e.key==='Escape'){e.preventDefault();closeBoot()}}
+document.addEventListener('keydown',bootKeys);
+enter.onclick=closeBoot;enter.focus();
+const start=performance.now(),duration=matchMedia('(prefers-reduced-motion:reduce)').matches?700:2200;
+let lastStep=-1;
+function tick(){
+  const elapsed=performance.now()-start;
+  const percent=Math.min(loaded?100:96,Math.floor(elapsed/duration*100));
+  fill.style.width=percent+'%';bar.setAttribute('aria-valuenow',String(percent));
+  const step=percent===100?3:Math.min(2,Math.floor(percent/33));
+  if(step!==lastStep){lastStep=step;bootLog.textContent='';messages.slice(0,step+1).forEach(m=>{const line=document.createElement('div');line.textContent='> '+m;bootLog.append(line)})}
+  bootStatus.textContent=percent===100?'Welcome · Ready': 'Loading '+percent+'%';
+  if(percent===100){clearInterval(timer);enter.textContent='Enter desktop →';auto=setTimeout(closeBoot,1100)}
+}
+timer=setInterval(tick,60);tick();
+
+</script></body></html>
 
 
 
@@ -13,4 +1514,3 @@
 
 
 
-    
