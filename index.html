@@ -815,6 +815,14 @@
   #desktop .window[data-name="Tech Stack"].maximized .content{overflow:hidden}
 }
 </style>
+<style>
+@media(min-width:761px){
+  #desktop.app-view .window:not(.active-window){display:none!important}
+  #desktop .window.active-window:not([hidden]){display:flex!important;visibility:visible!important}
+  #desktop:not(.app-view) .window:not([data-name="Introduction"]):not([data-name="Tech Stack"]):not([data-name="Featured Projects"]):not(.active-window){display:none!important}
+  #desktop .window[hidden]{display:none!important}
+}
+</style>
 </head><body><div id="wallpaper" aria-hidden="true"></div><div id="stars" aria-hidden="true"></div><main id="desktop"><nav id="icons" aria-label="Desktop applications"></nav><h1>Home</h1><div id="windows"></div></main><footer id="taskbar"><button id="start">▣ Home</button><div id="tasks"></div><button id="settings">⚙ Settings</button><time id="clock"></time></footer><script>
 // icons.js
 function pixelIcon(name){

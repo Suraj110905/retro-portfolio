@@ -121,3 +121,11 @@
   #icons .reference-icon{width:30px;height:28px;object-fit:contain}
   #icons .icon span:last-child{padding:2px 1px;font-size:clamp(8px,2.2vw,11px)}
 }
+
+
+@media(min-width:761px){
+  #desktop.app-view .window:not(.active-window){display:none!important}
+  #desktop .window.active-window:not([hidden]){display:flex!important;visibility:visible!important}
+  #desktop:not(.app-view) .window:not([data-name="Introduction"]):not([data-name="Tech Stack"]):not([data-name="Featured Projects"]):not(.active-window){display:none!important}
+  #desktop .window[hidden]{display:none!important}
+}
