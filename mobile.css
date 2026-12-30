@@ -105,3 +105,20 @@
   #taskbar .tray-button{width:19px}
   #tasks button{min-width:95px;font-size:12px}
 }
+/* Keep task labels readable while the task strip scrolls independently. */
+@media(max-width:760px){
+  #taskbar #tasks{
+    display:flex;flex:1 1 0;min-width:0;gap:5px;overflow-x:auto;
+    overflow-y:hidden;overscroll-behavior-x:contain;
+  }
+  #taskbar #tasks button{
+    flex:0 0 auto;width:max-content;min-width:0;max-width:160px;
+    display:flex;align-items:center;gap:5px;padding:3px 7px;
+    white-space:nowrap;overflow:hidden;
+  }
+  #taskbar #tasks button span{
+    display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;font-size:12px;line-height:1.2;
+  }
+  #taskbar .system-tray,#taskbar #start{flex:0 0 auto}
+}
