@@ -60,13 +60,12 @@ function revealNext(){
   const next=[...windows.entries()].filter(([,w])=>!w.hidden).sort((a,b)=>Number(b[1].style.zIndex)-Number(a[1].style.zIndex))[0];
   if(next)focus(next[0]);else desktopView('Home');
 }
-function focus(name){
+function focus(name,navigate=false){
   const w=windows.get(name); if(!w)return;
-  const changed=active!==name;
   w.hidden=false; w.style.zIndex=++z; active=name;
   windows.forEach(el=>el.classList.remove('mobile-active'));
   w.classList.add('mobile-active'); desktopView(name);renderTasks();
-  if(changed&&innerWidth<=760)requestAnimationFrame(()=>window.scrollTo(0,0));
+  if(navigate&&innerWidth<=760)requestAnimationFrame(()=>window.scrollTo(0,0));
 }
 function open(name){
   if(name==='Home'){home();return}
@@ -75,7 +74,7 @@ function open(name){
     if(project){open('Projects');explorerNavigate(project.id)}
     return;
   }
-  if(windows.has(name)){focus(name);return}
+  if(windows.has(name)){focus(name,true);return}
   const [x,y,width]=positions[name]||(name.startsWith('Certification: ')?[14,12,73]:[23,18,49]);
   const w=document.createElement('section'); w.className='window';w.dataset.name=name;
   w.style.cssText=`left:${x}%;top:${y}%;width:${width}%`;
@@ -105,7 +104,7 @@ function open(name){
     };
     title.onpointerup=title.onpointercancel=()=>{title.onpointermove=null};
   });
-  focus(name);
+  focus(name,true);
 }
 function renderTasks(){
   const tasks=$('#tasks');tasks.replaceChildren();
@@ -117,7 +116,7 @@ function renderTasks(){
     const label=document.createElement('span');label.textContent=name;
     b.append(icon,label);
     b.classList.toggle('task-minimized',w.hidden);
-    b.onclick=()=>focus(name);tasks.append(b);
+    b.onclick=()=>focus(name,true);tasks.append(b);
   });
 }
 function home(){

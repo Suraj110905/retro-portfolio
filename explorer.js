@@ -89,6 +89,7 @@ function explorerNavigate(id){
     explorerHistory.push(id);explorerIndex++;
   }
   explorerRender();
+  if(innerWidth<=760)requestAnimationFrame(()=>window.scrollTo(0,0));
 }
 document.addEventListener('click',e=>{
   const filter=e.target.closest('[data-filter]');

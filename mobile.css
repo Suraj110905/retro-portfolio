@@ -95,6 +95,19 @@
   .helper-bubble{width:min(320px,calc(100vw - 18px))}
   .helper-inner{max-height:48dvh}
 }
+/* One vertical scroll surface on phones, including iOS Safari. */
+@media(max-width:760px){
+  html{height:auto;min-height:100%;overflow-y:auto;overscroll-behavior-y:auto}
+  body{height:auto;overflow:visible;overscroll-behavior-y:auto}
+  html:has(body.boot-active){overflow:hidden}
+  #desktop,#windows,#desktop .window .content{overflow:visible}
+  #desktop .window{overflow:visible}
+  #desktop .window .title{border-radius:0}
+  #desktop .window[data-name="Projects"] .content,
+  #desktop .window[data-name="Tech Stack"] .content{overflow:visible}
+  #taskbar #tasks{touch-action:pan-x;-webkit-overflow-scrolling:touch}
+  .helper-inner{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+}
 @media(min-width:520px) and (max-width:760px){
   .window[data-name="Projects"] .folder-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .skills-panel{grid-template-columns:repeat(2,minmax(0,1fr))}
